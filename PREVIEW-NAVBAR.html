@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Novo Layout Navbar</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { padding-top: 140px; background: #0D1117; color: white; }
+    .preview-container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .alert { background: #1A1F26; border-left: 4px solid #00D9FF; padding: 1.5rem; margin: 2rem 0; border-radius: 8px; }
+    h1 { color: #00D9FF; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <div class="navbar-top-row">
+        <div class="navbar-brand">
+          <a href="index.html" class="home-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </a>
+          <a href="index.html" class="navbar-logo">
+            <img src="https://academy.creativedd.com.br/storage/2025/04/cropped-Brandvakt-Academy-logo.png" alt="Brandvakt Academy">
+          </a>
+        </div>
+        <div class="navbar-nav">
+          <div class="nav-section nav-section-certificacoes">
+            <a href="#" class="nav-link">Certificações ANAB</a>
+            <a href="#" class="nav-link">Catálogo Treccert</a>
+            <a href="#" class="nav-link">Verificar Certificado</a>
+          </div>
+          <div class="nav-section-divider"></div>
+          <div class="nav-section nav-section-academy">
+            <a href="#" class="nav-link">Assinatura R$29,99</a>
+            <a href="#" class="nav-link">Criadores</a>
+            <a href="#" class="nav-link">Conteúdo</a>
+          </div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="navbar-bottom-row">
+        <a href="#" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+        <a href="#" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="preview-container">
+    <h1>✅ Preview: Novo Layout do Navbar</h1>
+    
+    <div class="alert">
+      <strong>🎯 Mudanças Implementadas:</strong><br><br>
+      <strong>ANTES:</strong> Navbar em 1 linha (logo + links + botões) = Botões saindo do quadro<br>
+      <strong>DEPOIS:</strong> Navbar em 2 linhas:<br>
+      • <strong>Linha 1 (superior):</strong> Logo + Links das seções<br>
+      • <strong>Linha 2 (inferior):</strong> Botões centralizados embaixo
+    </div>
+
+    <div class="alert" style="border-left-color: #FFD700;">
+      <strong>📐 Estrutura do Novo Navbar:</strong><br><br>
+      
+      <div style="font-family: monospace; background: #0D1117; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+        <div style="color: #8B949E;">┌─ NAVBAR ────────────────────────────────┐</div>
+        <div style="color: #8B949E;">│                                          │</div>
+        <div style="color: #00D9FF;">│  [🏠 Logo] [Links Treccert] [Links Academy]  │</div>
+        <div style="color: #8B949E;">│                                          │</div>
+        <div style="color: #8B949E;">│  ────────────────────────────────────  │</div>
+        <div style="color: #8B949E;">│                                          │</div>
+        <div style="color: #FFD700;">│      [VER CERTIFICAÇÕES] [ASSINAR ACADEMY]    │</div>
+        <div style="color: #8B949E;">│                                          │</div>
+        <div style="color: #8B949E;">└──────────────────────────────────────────┘</div>
+      </div>
+    </div>
+
+    <div class="alert" style="border-left-color: #3FB950;">
+      <strong>✅ Vantagens do Novo Layout:</strong><br><br>
+      1. <strong>Botões não saem mais do quadro</strong> - Ficam centralizados na linha debaixo<br>
+      2. <strong>Mais espaço para os links</strong> - Linha superior fica menos apertada<br>
+      3. <strong>CTAs mais destacados</strong> - Botões ficam em evidência na própria linha<br>
+      4. <strong>Responsivo</strong> - Em mobile, botões aparecem no menu hambúrguer
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #161B22; border-radius: 12px;">
+      <h2 style="color: white; margin-bottom: 1rem;">🎨 Veja o Navbar Acima</h2>
+      <p style="color: #8B949E; margin-bottom: 1rem;">Role a página para baixo e veja como o navbar fica fixo no topo</p>
+      <a href="index.html" class="btn-nav btn-nav-academy" style="margin-top: 1rem;">Ir para Homepage →</a>
+    </div>
+
+    <div style="height: 150vh; display: flex; align-items: center; justify-content: center; color: #8B949E;">
+      <div style="text-align: center;">
+        <p style="font-size: 3rem; margin-bottom: 1rem;">👆</p>
+        <p>Role para cima e veja o navbar fixo</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

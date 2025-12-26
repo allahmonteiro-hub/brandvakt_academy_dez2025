@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 4.3 - Gestão de Riscos | Brandvakt Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand-blue: #0A2463; --cyber-cyan: #00D9FF; --bg-primary: #0A0E14; --text-primary: #FFFFFF; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Source Sans Pro', sans-serif; background: var(--bg-primary); color: var(--text-primary); height: 100vh; overflow: hidden; }
+    .player-layout { display: grid; grid-template-columns: 1fr 380px; grid-template-rows: 60px 1fr; height: 100vh; }
+    .player-header { grid-column: 1 / -1; background: rgba(10,14,20,0.95); border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+    .main-content { background: #000; overflow-y: auto; }
+    
+    /* VIMEO */
+    .video-container { width: 100%; aspect-ratio: 16/9; background: #000; position: relative; }
+    .video-container iframe { width: 100%; height: 100%; border: none; }
+    
+    .sidebar { background: rgba(21,25,33,0.8); border-left: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; overflow-y: auto; }
+    .module-header { padding: 16px 20px; background: rgba(255,255,255,0.02); cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: 600; font-size: 14px; }
+    .lesson-item { padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.02); cursor: pointer; font-size: 13px; color: #C9D1D9; }
+    .lesson-item.active { background: rgba(0,217,255,0.1); color: var(--cyber-cyan); border-left: 3px solid var(--cyber-cyan); }
+    @media (max-width: 1024px) { .player-layout { grid-template-columns: 1fr; grid-template-rows: 60px auto 1fr; } .sidebar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="player-layout">
+    <header class="player-header">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <img src="https://academy.creativedd.com.br/storage/2025/04/cropped-Brandvakt-Academy-logo.png" height="24">
+        <span>ISO 27001 Lead Auditor</span>
+      </div>
+      <a href="dashboard.html" style="color:#C9D1D9; text-decoration:none;">← Voltar</a>
+    </header>
+
+    <main class="main-content">
+      <div class="video-container">
+        <iframe src="https://player.vimeo.com/video/76979871?h=8272103f6e&color=00d9ff&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div style="padding: 24px;">
+        <h1 style="font-size:24px; margin-bottom:8px;">4.3 - Matriz de Análise de Riscos</h1>
+        <p style="color:#C9D1D9;">Nesta aula, vamos aprender a construir uma matriz de riscos eficaz seguindo os padrões da ISO 27005.</p>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div style="padding:20px;">Conteúdo do Curso</div>
+      <div class="module-header">4. Gestão de Riscos</div>
+      <div class="lesson-item">4.1 - Conceitos de Risco</div>
+      <div class="lesson-item">4.2 - Identificação de Ativos</div>
+      <div class="lesson-item active">4.3 - Matriz de Riscos</div>
+      <div class="lesson-item">4.4 - Tratamento de Riscos</div>
+    </aside>
+  </div>
+  <script src="chatbot.js"></script>
+</body>
+</html>

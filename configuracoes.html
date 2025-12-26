@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações | Brandvakt Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-blue: #0A2463; --cyber-cyan: #00D9FF; --energy-orange: #FF6B35; --success-green: #06FFA5;
+      --bg-primary: #0A0E14; --bg-secondary: #151921; --text-primary: #FFFFFF; --text-secondary: #C9D1D9; --text-muted: #8B949E;
+      --gradient-primary: linear-gradient(135deg, #0A2463 0%, #00D9FF 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Source Sans Pro', sans-serif; background: var(--bg-primary); color: var(--text-primary); display: flex; min-height: 100vh; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -2; background: radial-gradient(circle at 10% 20%, rgba(10,36,99,0.3), transparent 50%), radial-gradient(circle at 90% 80%, rgba(0,217,255,0.1), transparent 40%), var(--bg-primary); background-attachment: fixed; }
+    
+    .sidebar { width: 260px; background: rgba(10,14,20,0.95); border-right: 1px solid rgba(255,255,255,0.05); padding: 24px; display: flex; flex-direction: column; position: fixed; height: 100vh; backdrop-filter: blur(20px); z-index: 100; }
+    .logo-area { margin-bottom: 40px; padding-left: 8px; }
+    .nav-menu { list-style: none; flex: 1; }
+    .nav-item { margin-bottom: 8px; }
+    .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--text-secondary); text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.2s; }
+    .nav-link:hover, .nav-link.active { background: rgba(0,217,255,0.1); color: var(--cyber-cyan); }
+    .nav-icon { width: 24px; text-align: center; }
+    .user-profile { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); cursor: pointer; }
+    .user-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cyber-cyan); }
+    
+    .main-content { flex: 1; margin-left: 260px; padding: 40px; max-width: 1000px; }
+    .page-title { font-family: 'Inter', sans-serif; font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+    .settings-container { display: grid; grid-template-columns: 240px 1fr; gap: 40px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; }
+    .settings-nav { background: rgba(0,0,0,0.2); padding: 24px; border-right: 1px solid rgba(255,255,255,0.05); }
+    .settings-tab { display: block; width: 100%; text-align: left; padding: 12px 16px; background: none; border: none; color: var(--text-secondary); font-weight: 600; font-size: 14px; cursor: pointer; border-radius: 8px; margin-bottom: 4px; transition: all 0.2s; }
+    .settings-tab:hover { background: rgba(255,255,255,0.05); color: white; }
+    .settings-tab.active { background: rgba(0,217,255,0.1); color: var(--cyber-cyan); }
+    .settings-content { padding: 40px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .panel-title { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px; }
+    
+    .form-group { margin-bottom: 24px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+    .form-input { width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-size: 14px; }
+    .form-input:focus { outline: none; border-color: var(--cyber-cyan); }
+    .btn-save { background: var(--gradient-primary); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+    .btn-save:hover { transform: translateY(-2px); }
+    
+    .avatar-upload { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; }
+    .avatar-preview { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cyber-cyan); }
+    .btn-upload { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 8px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; }
+
+    @media (max-width: 900px) { .sidebar { display: none; } .main-content { margin-left: 0; padding: 20px; } .settings-container { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="mobile-header" style="display:none; margin-bottom:20px;">
+    <button onclick="document.querySelector('.sidebar').style.display='flex'">☰</button>
+  </div>
+
+  <aside class="sidebar">
+    <div class="logo-area">
+      <img src="https://academy.creativedd.com.br/storage/2025/04/cropped-Brandvakt-Academy-logo.png" height="28" alt="Brandvakt">
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a></li>
+      <li class="nav-item"><a href="catalogo.html" class="nav-link"><span class="nav-icon">🔍</span> Explorar Cursos</a></li>
+      <li class="nav-item"><a href="instrutores.html" class="nav-link"><span class="nav-icon">👥</span> Instrutores</a></li>
+      <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">🎓</span> Meus Cursos</a></li>
+      <li class="nav-item"><a href="certificados.html" class="nav-link"><span class="nav-icon">🏆</span> Certificados</a></li>
+      <li class="nav-item"><a href="configuracoes.html" class="nav-link active"><span class="nav-icon">⚙️</span> Configurações</a></li>
+    </ul>
+    <div class="user-profile" onclick="window.location.href='index.html'">
+      <img src="allan.jpg" class="user-avatar" alt="AM" onerror="this.src='https://ui-avatars.com/api/?name=Allan+Monteiro&background=0A2463&color=fff'">
+      <div style="margin-left: 12px;">
+        <h4 style="font-size:14px; color:white;">Allan Monteiro</h4>
+        <p style="font-size:12px; color:#8B949E;">Plano Pro</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">Configurações da Conta</h1>
+    <div class="settings-container">
+      <nav class="settings-nav">
+        <button class="settings-tab active" onclick="openTab(event, 'perfil')">Meu Perfil</button>
+        <button class="settings-tab" onclick="openTab(event, 'seguranca')">Segurança</button>
+        <button class="settings-tab" onclick="openTab(event, 'assinatura')">Assinatura</button>
+      </nav>
+      <div class="settings-content">
+        <div id="perfil" class="tab-panel active">
+          <h2 class="panel-title">Informações Pessoais</h2>
+          <div class="avatar-upload">
+            <img src="allan.jpg" alt="Allan" class="avatar-preview" onerror="this.src='https://ui-avatars.com/api/?name=Allan+Monteiro&background=0A2463&color=fff'">
+            <button class="btn-upload">Alterar Foto</button>
+          </div>
+          <div class="form-group"><label class="form-label">Nome</label><input type="text" class="form-input" value="Allan Monteiro"></div>
+          <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" value="allah.monteiro@gmail.com" disabled></div>
+          <button class="btn-save">Salvar Alterações</button>
+        </div>
+        
+        <div id="seguranca" class="tab-panel">
+          <h2 class="panel-title">Segurança</h2>
+          <div class="form-group"><label class="form-label">Nova Senha</label><input type="password" class="form-input"></div>
+          <button class="btn-save">Atualizar Senha</button>
+        </div>
+
+        <div id="assinatura" class="tab-panel">
+          <h2 class="panel-title">Plano Atual</h2>
+          <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:8px; margin-bottom:20px;">
+            <h3>Brandvakt PRO</h3>
+            <p style="color:#00D9FF; font-weight:700;">ATIVO</p>
+          </div>
+          <button class="btn-upload" style="color:#ff6b6b; border-color:#ff6b6b;">Cancelar Assinatura</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function openTab(evt, tabName) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tab-panel");
+      for (i = 0; i < tabcontent.length; i++) tabcontent[i].className = tabcontent[i].className.replace(" active", "");
+      tablinks = document.getElementsByClassName("settings-tab");
+      for (i = 0; i < tablinks.length; i++) tablinks[i].className = tablinks[i].className.replace(" active", "");
+      document.getElementById(tabName).className += " active";
+      evt.currentTarget.className += " active";
+    }
+  </script>
+</body>
+</html>

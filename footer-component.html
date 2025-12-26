@@ -1,0 +1,138 @@
+<!-- FOOTER PADRÃO PARA TODAS AS PÁGINAS -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <!-- Coluna 1: Logo + Descrição + ANAB -->
+      <div class="footer-column">
+        <img src="https://academy.creativedd.com.br/storage/2025/04/cropped-Brandvakt-Academy-logo.png" height="32" alt="Brandvakt" class="footer-logo">
+        <p class="footer-description">
+          Plataforma de certificações internacionais em Cybersecurity, Compliance e Gestão de TI. 
+          Parceiro oficial Treccert com acreditação ANAB ISO/IEC 17024.
+        </p>
+        <div class="footer-anab-box">
+          <img src="logo_ANAB.png" alt="ANAB" style="height: 50px; margin-bottom: 8px;">
+          <p style="font-size: 11px; color: var(--gold-accent); line-height: 1.4;">
+            Brandvakt Academy é parceira autorizada da Treccert, a única certificadora ANAB-accredited para ISO 27001 no mundo.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Coluna 2: Plataforma -->
+      <div class="footer-column">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="catalogo.html">Catálogo de Cursos</a></li>
+          <li><a href="instrutores.html">Instrutores</a></li>
+          <li><a href="certificados.html">Certificados</a></li>
+          <li><a href="verificar-certificado.html">Verificar Certificado</a></li>
+        </ul>
+      </div>
+      
+      <!-- Coluna 3: Empresa -->
+      <div class="footer-column">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="sobre.html">Sobre Nós</a></li>
+          <li><a href="parceria-treccert.html">Parceria Treccert</a></li>
+          <li><a href="https://treccert.com/verify-credentials" target="_blank">Acreditação ANAB</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      
+      <!-- Coluna 4: Suporte -->
+      <div class="footer-column">
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="ajuda.html">Central de Ajuda</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="verificar-certificado.html">Verificar Autenticidade</a></li>
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2025 Brandvakt Academy. Todos os direitos reservados. | Parceiro Autorizado Treccert | Acreditação ANAB ISO/IEC 17024</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.footer {
+  margin-top: 120px;
+  padding: 60px 0 40px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  background: rgba(21,25,33,0.5);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  margin-bottom: 20px;
+}
+
+.footer-description {
+  color: #8B949E;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.footer-anab-box {
+  padding: 16px;
+  background: rgba(255,215,0,0.05);
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 8px;
+}
+
+.footer-column h4 {
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+  color: #8B949E;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.footer-column ul li a:hover {
+  color: var(--cyber-cyan);
+}
+
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+  color: #8B949E;
+  font-size: 13px;
+}
+
+@media (max-width: 1024px) {
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

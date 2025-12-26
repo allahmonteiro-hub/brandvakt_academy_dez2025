@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Certificados | Brandvakt Academy</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Sans+Pro:wght@400;600&family=Great+Vibes&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand-blue: #0A2463; --cyber-cyan: #00D9FF; --bg-primary: #0A0E14; --text-primary: #FFFFFF; --text-secondary: #C9D1D9;
+      --gold-accent: #C59D5F; --gradient-primary: linear-gradient(135deg, #0A2463 0%, #00D9FF 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Source Sans Pro', sans-serif; background: var(--bg-primary); color: var(--text-primary); display: flex; min-height: 100vh; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -2; background: radial-gradient(circle at 90% 10%, rgba(197, 157, 95, 0.1) 0%, transparent 40%), radial-gradient(circle at 10% 90%, rgba(10, 36, 99, 0.2) 0%, transparent 40%), var(--bg-primary); background-attachment: fixed; }
+    
+    .sidebar { width: 260px; background: rgba(10,14,20,0.95); border-right: 1px solid rgba(255,255,255,0.05); padding: 24px; display: flex; flex-direction: column; position: fixed; height: 100vh; backdrop-filter: blur(20px); z-index: 100; }
+    .logo-area { margin-bottom: 40px; padding-left: 8px; }
+    .nav-menu { list-style: none; flex: 1; }
+    .nav-item { margin-bottom: 8px; }
+    .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--text-secondary); text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.2s; }
+    .nav-link:hover, .nav-link.active { background: rgba(0,217,255,0.1); color: var(--cyber-cyan); }
+    .nav-icon { width: 24px; text-align: center; }
+    .user-profile { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); cursor: pointer; }
+    .user-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cyber-cyan); }
+    
+    .main-content { flex: 1; margin-left: 260px; padding: 40px; max-width: 1400px; }
+    .page-header { margin-bottom: 40px; }
+    .page-title { font-family: 'Inter', sans-serif; font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+    
+    .section-title { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; margin: 40px 0 24px; color: white; }
+    
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); gap: 32px; }
+    
+    .cert-wrapper { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 24px; transition: all 0.3s; position: relative; }
+    .cert-wrapper:hover { transform: translateY(-5px); border-color: var(--gold-accent); }
+    
+    .cert-wrapper.in-progress { opacity: 0.6; }
+    .cert-wrapper.in-progress::before {
+      content: 'EM ANDAMENTO';
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.1);
+      color: #8B949E;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 10;
+    }
+
+    .certificate-preview {
+      width: 100%;
+      aspect-ratio: 1.414 / 1;
+      background: white;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+      display: flex;
+    }
+    
+    .shape-gold {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 30%;
+      height: 60%;
+      background: #C59D5F;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      z-index: 2;
+    }
+    .shape-grey {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 70%;
+      background: #E5E7EB;
+      clip-path: polygon(0 0, 100% 0, 35% 100%, 0 100%);
+      z-index: 1;
+    }
+    .shape-black {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 45%;
+      height: 50%;
+      background: #0A0E14;
+      clip-path: polygon(0 0, 0% 100%, 100% 100%);
+      z-index: 2;
+    }
+    
+    .cert-seal {
+      position: absolute;
+      top: 15%;
+      left: 8%;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle, #000, #333);
+      border: 3px solid #C59D5F;
+      border-radius: 50%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #C59D5F;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .cert-seal::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border: 2px dashed #C59D5F;
+      border-radius: 50%;
+    }
+    .seal-text { font-size: 8px; font-weight: bold; text-align: center; line-height: 1.2; text-transform: uppercase; letter-spacing: 1px; }
+
+    .cert-content {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 65%;
+      height: 100%;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      z-index: 5;
+    }
+    
+    .cert-header { font-family: 'Cinzel', serif; font-size: 24px; color: #333; margin-bottom: 4px; letter-spacing: 2px; }
+    .cert-subheader { font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: #666; margin-bottom: 30px; }
+    
+    .cert-presented { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #000; margin-bottom: 10px; }
+    .cert-name { font-family: 'Great Vibes', cursive; font-size: 42px; color: #C59D5F; margin-bottom: 10px; line-height: 1; }
+    .cert-desc { font-size: 9px; color: #555; margin: 0 auto 30px; line-height: 1.5; max-width: 90%; }
+    
+    .signatures { display: flex; justify-content: space-around; width: 100%; margin-top: auto; }
+    .sign-box { text-align: center; }
+    .sign-line { width: 80px; height: 1px; background: #999; margin: 0 auto 4px; }
+    .sign-label { font-size: 6px; text-transform: uppercase; letter-spacing: 1px; color: #000; font-weight: 700; }
+
+    .cert-actions { display: flex; gap: 12px; }
+    .btn-download { flex: 1; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; border: none; background: var(--gradient-primary); color: white; transition: all 0.2s; }
+    .btn-download:hover { transform: translateY(-2px); }
+    .btn-share { flex: 1; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--text-secondary); transition: all 0.2s; }
+    .btn-share:hover { background: rgba(255,255,255,0.1); }
+    
+    .cert-wrapper.in-progress .certificate-preview {
+      filter: grayscale(100%);
+      opacity: 0.5;
+    }
+    
+    .cert-wrapper.in-progress .btn-download {
+      background: rgba(255,255,255,0.1);
+      color: #8B949E;
+      cursor: not-allowed;
+    }
+    
+    .cert-wrapper.in-progress .btn-share {
+      display: none;
+    }
+    
+    .progress-info {
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(0,217,255,0.1);
+      border: 1px solid rgba(0,217,255,0.2);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--cyber-cyan);
+      text-align: center;
+    }
+    
+    .progress-bar-container {
+      margin-top: 8px;
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--cyber-cyan);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    @media (max-width: 900px) { 
+      .sidebar { display: none; } 
+      .main-content { margin-left: 0; padding: 20px; } 
+      .cert-grid { grid-template-columns: 1fr; } 
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo-area"><img src="https://academy.creativedd.com.br/storage/2025/04/cropped-Brandvakt-Academy-logo.png" height="28" alt="Brandvakt"></div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a></li>
+      <li class="nav-item"><a href="catalogo.html" class="nav-link"><span class="nav-icon">📚</span> Explorar Cursos</a></li>
+      <li class="nav-item"><a href="instrutores.html" class="nav-link"><span class="nav-icon">👥</span> Instrutores</a></li>
+      <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">🎓</span> Meus Cursos</a></li>
+      <li class="nav-item"><a href="certificados.html" class="nav-link active"><span class="nav-icon">🏆</span> Certificados</a></li>
+      <li class="nav-item"><a href="configuracoes.html" class="nav-link"><span class="nav-icon">⚙️</span> Configurações</a></li>
+    </ul>
+    <div class="user-profile" onclick="window.location.href='index.html'">
+      <img src="allan.jpg" class="user-avatar" alt="Allan Monteiro">
+      <div style="margin-left: 12px;"><h4 style="font-size:14px; color:white;">Allan Monteiro</h4><p style="font-size:12px; color:#8B949E;">Plano Pro</p></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">Meus Certificados</h1>
+      <p style="color: var(--text-secondary);">Gerencie e baixe seus certificados oficiais ANAB-accredited.</p>
+    </div>
+
+    <h2 class="section-title">✅ Certificados Conquistados</h2>
+    <div class="cert-grid">
+      <div class="cert-wrapper">
+        <div class="certificate-preview">
+          <div class="shape-grey"></div>
+          <div class="shape-gold"></div>
+          <div class="shape-black"></div>
+          <div class="cert-seal"><div class="seal-text">2025<br>ANAB</div></div>
+          
+          <div class="cert-content">
+            <div class="cert-header">CERTIFICATE</div>
+            <div class="cert-subheader">OF ACHIEVEMENT</div>
+            <div class="cert-presented">PROUDLY PRESENTED TO</div>
+            <div class="cert-name">Allan Monteiro</div>
+            <div class="cert-desc">
+              For successfully completing the <strong>ISO 27001 Lead Auditor</strong> certification course, 
+              aligned with <strong>Treccert</strong> standards and ANAB accreditation.
+            </div>
+            <div class="signatures">
+              <div class="sign-box"><div class="sign-line"></div><div class="sign-label">15 DEZ 2025</div></div>
+              <div class="sign-box"><div class="sign-line"></div><div class="sign-label">TRECCERT</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn-download" onclick="alert('Baixando certificado...')">📥 Baixar PDF</button>
+          <button class="btn-share" onclick="alert('Compartilhando no LinkedIn...')">🔗 LinkedIn</button>
+        </div>
+      </div>
+
+      <div class="cert-wrapper">
+        <div class="certificate-preview">
+          <div class="shape-grey"></div>
+          <div class="shape-gold"></div>
+          <div class="shape-black"></div>
+          <div class="cert-seal"><div class="seal-text">2025<br>ANAB</div></div>
+          
+          <div class="cert-content">
+            <div class="cert-header">CERTIFICATE</div>
+            <div class="cert-subheader">OF ACHIEVEMENT</div>
+            <div class="cert-presented">PROUDLY PRESENTED TO</div>
+            <div class="cert-name">Allan Monteiro</div>
+            <div class="cert-desc">
+              For successfully completing the <strong>LGPD Essentials</strong> training course 
+              with Treccert certification.
+            </div>
+            <div class="signatures">
+              <div class="sign-box"><div class="sign-line"></div><div class="sign-label">10 NOV 2025</div></div>
+              <div class="sign-box"><div class="sign-line"></div><div class="sign-label">TRECCERT</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn-download" onclick="alert('Baixando certificado...')">📥 Baixar PDF</button>
+          <button class="btn-share" onclick="alert('Compartilhando no LinkedIn...')">🔗 LinkedIn</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">⏳ Certificados em Andamento</h2>
+    <div class="cert-grid">
+      <div class="cert-wrapper in-progress">
+        <div class="certificate-preview">
+          <div class="shape-grey"></div>
+          <div class="shape-gold"></div>
+          <div class="shape-black"></div>
+          <div class="cert-seal"><div class="seal-text">2025<br>ANAB</div></div>
+          
+          <div class="cert-content">
+            <div class="cert-header">CERTIFICATE</div>
+            <div class="cert-subheader">OF ACHIEVEMENT</div>
+            <div class="cert-presented">PROUDLY PRESENTED TO</div>
+            <div class="cert-name">Allan Monteiro</div>
+            <div class="cert-desc">
+              For successfully completing the <strong>GDPR Professional</strong> certification course
+              with Treccert accreditation.
+            </div>
+            <div class="signatures">
+              <div class="sign-box"><div class="sign-line"></div><div class="sign-label">DATA</div></div>
+              <div class="sign-box"><div class="sign-line"></div><div class="sign-label">TRECCERT</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-info">
+          📚 Continue estudando para conquistar este certificado
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" style="width: 15%"></div>
+          </div>
+          <div style="margin-top: 8px; font-size: 12px;">Progresso: 15% • Módulo 2 de 8</div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn-download">🔒 Concluir Curso</button>
+        </div>
+      </div>
+
+      <div class="cert-wrapper in-progress">
+        <div class="certificate-preview">
+          <div class="shape-grey"></div>
+          <div class="shape-gold"></div>
+          <div class="shape-black"></div>
+          <div class="cert-seal"><div class="seal-text">2025<br>ANAB</div></div>
+          
+          <div class="cert-content">
+            <div class="cert-header">CERTIFICATE</div>
+            <div class="cert-subheader">OF ACHIEVEMENT</div>
+            <div class="cert-presented">PROUDLY PRESENTED TO</div>
+            <div class="cert-name">Allan Monteiro</div>
+            <div class="cert-desc">
+              For successfully completing the <strong>CISO Masterclass</strong> executive training 
+              with Treccert certification.
+            </div>
+            <div class="signatures">
+              <div class="sign-box"><div class="sign-line"></div><div class="sign-label">DATA</div></div>
+              <div class="sign-box"><div class="sign-line"></div><div class="sign-label">TRECCERT</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-info">
+          📚 Continue estudando para conquistar este certificado
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" style="width: 5%"></div>
+          </div>
+          <div style="margin-top: 8px; font-size: 12px;">Progresso: 5% • Módulo 1 de 12</div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn-download">🔒 Concluir Curso</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<!-- FOOTER -->
+<footer style="margin-top: 120px; padding: 60px 0 40px; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(21,25,33,0.5);">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px;">
+      <div>
+        <img src="https://academy.creativedd.com.br/storage/2025/04/cropped-Brandvakt-Academy-logo.png" height="32" alt="Brandvakt" style="margin-bottom: 20px;">
+        <p style="color: #8B949E; font-size: 14px; line-height: 1.7; margin-bottom: 24px;">Plataforma de certificações internacionais em Cybersecurity, Compliance e Gestão de TI. Parceiro oficial Treccert com acreditação ANAB ISO/IEC 17024.</p>
+        <div style="padding: 16px; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px;">
+          <img src="logo_ANAB.png" alt="ANAB" style="height: 50px; margin-bottom: 8px;">
+          <p style="font-size: 11px; color: #FFD700; line-height: 1.4;">Brandvakt Academy é parceira autorizada da Treccert, a única certificadora ANAB-accredited para ISO 27001 no mundo.</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Plataforma</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="catalogo.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Catálogo de Cursos</a></li>
+          <li style="margin-bottom: 12px;"><a href="index.html#instrutores" style="color: #8B949E; text-decoration: none; font-size: 14px;">Instrutores</a></li>
+          <li style="margin-bottom: 12px;"><a href="certificados.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Certificados</a></li>
+          <li style="margin-bottom: 12px;"><a href="verificar-certificado.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Verificar Certificado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Empresa</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="sobre.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Sobre Nós</a></li>
+          <li style="margin-bottom: 12px;"><a href="parceria-treccert.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Parceria Treccert</a></li>
+          <li style="margin-bottom: 12px;"><a href="https://treccert.com/verify-credentials" target="_blank" style="color: #8B949E; text-decoration: none; font-size: 14px;">Acreditação ANAB</a></li>
+          <li style="margin-bottom: 12px;"><a href="blog.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Suporte</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="ajuda.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Central de Ajuda</a></li>
+          <li style="margin-bottom: 12px;"><a href="contato.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Contato</a></li>
+          <li style="margin-bottom: 12px;"><a href="verificar-certificado.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Verificar Autenticidade</a></li>
+          <li style="margin-bottom: 12px;"><a href="privacidade.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #8B949E; font-size: 13px;">
+      <p>&copy; 2025 Brandvakt Academy. Todos os direitos reservados. | Parceiro Autorizado Treccert | Acreditação ANAB ISO/IEC 17024</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<script src="chatbot.js"></script>
+
+</body>
+</html>

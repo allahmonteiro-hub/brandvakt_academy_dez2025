@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Assinatura Brandvakt Academy - R$29,99/mês. Acesso ilimitado a cursos com criadores renomados do mercado.">
+  <title>Assinatura R$29,99/mês | Brandvakt Academy</title>
+  
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel="stylesheet" href="styles/footer.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    .pricing-hero {
+      background: linear-gradient(135deg, #0D1117 0%, #1A1F26 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 0 4rem;
+      margin-top: 100px;
+    }
+    
+    .pricing-badge {
+      display: inline-block;
+      background: var(--gradient-academy);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+    }
+    
+    .price-display {
+      font-size: 5rem;
+      font-weight: 900;
+      background: var(--gradient-academy);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+    
+    .criador-grid-card {
+      background: var(--bg-secondary);
+      border: 2px solid transparent;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .criador-grid-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-academy);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .criador-grid-card:hover {
+      border-color: var(--academy-teal);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 217, 255, 0.2);
+    }
+    
+    .criador-grid-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .criador-foto {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1.5rem;
+      border: 4px solid var(--academy-teal);
+      box-shadow: 0 8px 20px rgba(0, 217, 255, 0.3);
+    }
+    
+    .categoria-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .categoria-card:hover {
+      border-color: var(--academy-teal);
+      transform: translateY(-4px);
+    }
+    
+    .categoria-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .faq-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      padding: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background 0.3s ease;
+    }
+    
+    .faq-question:hover {
+      background: var(--bg-tertiary);
+    }
+    
+    .faq-answer {
+      padding: 0 1.5rem 1.5rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: none;
+    }
+    
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+    
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+  </style>
+  <link rel="stylesheet" href="styles/theme-toggle.css">
+</head>
+<body>
+        <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <!-- Logo & Home -->
+      <div class="navbar-brand">
+        <a href="index.html" class="navbar-logo">
+          <img src="assets/brandvakt-logo-final.png" alt="Brandvakt Academy">
+        </a>
+        <a href="login.html" class="brand-login-btn-main">Entrar</a>
+      </div>
+
+      <!-- Navigation com botões integrados -->
+      <div class="navbar-nav">
+        <!-- Seção Certificações Treccert + Botão -->
+        <div class="nav-section-wrapper">
+          <div class="nav-section nav-section-certificacoes">
+            <a href="catalogo-treccert.html" class="nav-link">Catálogo Treccert</a>
+            <a href="sobre-treccert.html" class="nav-link">Sobre Parceria</a>
+            <a href="https://treccert.com/verify-credentials" target="_blank" class="nav-link">Verificar Certificado</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="catalogo-treccert.html" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+          </div>
+        </div>
+
+        <div class="nav-section-divider"></div>
+
+        <!-- Seção Academy + Botão -->
+        <div class="nav-section-wrapper" style="margin-right: 200px !important;">
+          <div class="nav-section nav-section-academy">
+            <a href="academy-assinatura.html" class="nav-link">Assinatura R$29,99</a>
+            <a href="criadores.html" class="nav-link">Criadores</a>
+            <a href="catalogo-academy.html" class="nav-link">Conteúdo</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="academy-assinatura.html" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+          </div>
+        </div>
+
+      <!-- Mobile Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title treccert">Certificações Treccert</h3>
+        <div class="mobile-nav-links">
+          <a href="catalogo-treccert.html" class="mobile-nav-link">Catálogo Completo</a>
+          <a href="sobre-treccert.html" class="mobile-nav-link">Sobre Parceria</a>
+          <a href="https://treccert.com/verify-credentials" target="_blank" class="mobile-nav-link">Verificar Certificado</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title academy">Brandvakt Academy</h3>
+        <div class="mobile-nav-links">
+          <a href="academy-assinatura.html" class="mobile-nav-link">Assinatura R$29,99</a>
+          <a href="criadores.html" class="mobile-nav-link">Nossos Criadores</a>
+          <a href="catalogo-academy.html" class="mobile-nav-link">Todo Conteúdo</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-cta">
+        <a href="catalogo-treccert.html" class="btn btn-primary-treccert">VER CERTIFICAÇÕES</a>
+        <a href="academy-assinatura.html" class="btn btn-primary-academy">Assinar por R$29,99</a>
+      </div>
+      </div>
+      
+      </nav>
+
+
+<!-- HERO PRICING -->
+  <section class="pricing-hero">
+    <div style="position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,217,255,0.2) 0%, transparent 70%); top: -200px; right: -100px; border-radius: 50%; filter: blur(100px);"></div>
+    <div style="position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%); bottom: -200px; left: -100px; border-radius: 50%; filter: blur(100px);"></div>
+    
+    <div class="container" style="position: relative; z-index: 1; text-align: center;">
+      <span class="pricing-badge">BRANDVAKT ACADEMY</span>
+      
+      <h1 style="font-size: 3.5rem; font-weight: 800; color: white; margin-bottom: 1rem;">
+        Netflix de Conhecimento em Tech
+      </h1>
+      
+      <p style="font-size: 1.25rem; color: #C9D1D9; max-width: 700px; margin: 0 auto 3rem;">
+        Acesso ilimitado a cursos com criadores renomados do mercado. Aprenda Cyber, Privacidade, Gestão e muito mais.
+      </p>
+
+      <div style="background: rgba(22,27,34,0.8); backdrop-filter: blur(10px); border: 2px solid var(--academy-teal); border-radius: 24px; padding: 3rem; max-width: 600px; margin: 0 auto 2rem;">
+        <div class="price-display">R$ 29,99<span style="font-size: 2.5rem; color: #8B949E;">/mês</span></div>
+        <p style="font-size: 1.125rem; color: #C9D1D9; margin-bottom: 2rem;">
+          Acesso <strong style="color: var(--academy-teal);">ilimitado</strong> a todo conteúdo • Cancele quando quiser
+        </p>
+        
+        <a href="#assinar" class="btn btn-primary-academy" style="width: 100%; justify-content: center; font-size: 1.25rem; padding: 1.25rem 2rem;">
+          ASSINAR ACADEMY
+          <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+      </div>
+
+      <p style="color: #8B949E; font-size: 0.875rem;">
+        ✓ Sem compromisso • ✓ Cancele quando quiser • ✓ Primeiro mês com desconto
+      </p>
+    </div>
+  </section>
+
+  <!-- CRIADORES -->
+  <section class="section" id="criadores">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 4rem;">
+        <h2 class="section-title">Aprenda com os Melhores do Mercado</h2>
+        <p style="font-size: 1.125rem; color: #8B949E; max-width: 700px; margin: 0 auto;">
+          5 criadores renomados que estão ativos no mercado e compartilham experiências reais
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 3rem;">
+        <!-- Kamila Cordier -->
+        <div class="criador-grid-card">
+          <img src="assets/criadores/Kamila.jpg" alt="Kamila Cordier" class="criador-foto">
+          <h3 style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Kamila Cordier</h3>
+          <p style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">CEO Fenix Cloud | CGO MRP Solution</p>
+          <p style="color: #8B949E; font-size: 0.875rem; margin-bottom: 1.5rem;">Cloud, IA, Dados, Governança</p>
+          <div style="background: rgba(0,217,255,0.1); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+            <p style="font-size: 0.95rem; color: #C9D1D9; font-weight: 600;">
+              Curso: Como Criar sua Estratégia Comercial, Marketing e CRM
+            </p>
+          </div>
+          <a href="criadores.html#kamila" style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600;">Ver perfil completo →</a>
+        </div>
+
+        <!-- Marcelo Manenti -->
+        <div class="criador-grid-card">
+          <img src="assets/criadores/Marcelo.jpg" alt="Marcelo Manenti" class="criador-foto">
+          <h3 style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Marcelo Manenti</h3>
+          <p style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">Senior Cyber Security Architect</p>
+          <p style="color: #8B949E; font-size: 0.875rem; margin-bottom: 1.5rem;">CISSP, CISM, PMP, ISO 27001</p>
+          <div style="background: rgba(0,217,255,0.1); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+            <p style="font-size: 0.95rem; color: #C9D1D9; font-weight: 600;">
+              Curso: Como se Preparar para Certificações em Segurança
+            </p>
+          </div>
+          <a href="criadores.html#marcelo" style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600;">Ver perfil completo →</a>
+        </div>
+
+        <!-- Susana Leone -->
+        <div class="criador-grid-card">
+          <img src="assets/criadores/Susana.jpg" alt="Susana Leone" class="criador-foto">
+          <h3 style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Susana Leone</h3>
+          <p style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">Privacy Program Manager | CIPP-E</p>
+          <p style="color: #8B949E; font-size: 0.875rem; margin-bottom: 1.5rem;">LGPD, GDPR, Privacy by Design</p>
+          <div style="background: rgba(0,217,255,0.1); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+            <p style="font-size: 0.95rem; color: #C9D1D9; font-weight: 600;">
+              Curso: Certificação IAPP - Como se Preparar (CIPP-E, CIPP-US)
+            </p>
+          </div>
+          <a href="criadores.html#susana" style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600;">Ver perfil completo →</a>
+        </div>
+
+        <!-- Ivens Pereira Fonseca -->
+        <div class="criador-grid-card">
+          <img src="assets/criadores/Ivens.jpg" alt="Ivens Pereira Fonseca" class="criador-foto">
+          <h3 style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Ivens Pereira Fonseca</h3>
+          <p style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">Psicoterapeuta | Especialista em Saúde Mental</p>
+          <p style="color: #8B949E; font-size: 0.875rem; margin-bottom: 1.5rem;">TCC, Desenvolvimento Pessoal</p>
+          <div style="background: rgba(0,217,255,0.1); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+            <p style="font-size: 0.95rem; color: #C9D1D9; font-weight: 600;">
+              Curso: Como Ser uma Pessoa e um Profissional Melhor
+            </p>
+          </div>
+          <a href="criadores.html#ivens" style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600;">Ver perfil completo →</a>
+        </div>
+
+        <!-- Raphael Rego -->
+        <div class="criador-grid-card">
+          <img src="assets/criadores/Raphael.jpg" alt="Raphael Rego" class="criador-foto">
+          <h3 style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Raphael Rego</h3>
+          <p style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">AI Security Engineer | DevSecOps</p>
+          <p style="color: #8B949E; font-size: 0.875rem; margin-bottom: 1.5rem;">AppSec, SAST/DAST, AI Security</p>
+          <div style="background: rgba(0,217,255,0.1); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;">
+            <p style="font-size: 0.95rem; color: #C9D1D9; font-weight: 600;">
+              Curso: DevSecOps na Prática
+            </p>
+          </div>
+          <a href="criadores.html#raphael" style="color: var(--academy-teal); font-size: 0.875rem; font-weight: 600;">Ver perfil completo →</a>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="criadores.html" class="btn btn-secondary" style="font-size: 1.125rem;">
+          Conhecer Todos os Criadores
+          <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <h2 class="section-title">O Que Você Ganha</h2>
+      
+      <div class="grid-3">
+        <div class="card-academy">
+          <div style="width: 60px; height: 60px; background: var(--gradient-academy); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <svg style="width: 30px; height: 30px; color: white;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--academy-teal); margin-bottom: 0.75rem;">Acesso Ilimitado</h3>
+          <p style="color: #C9D1D9; line-height: 1.6;">
+            Todos os cursos disponíveis sem restrições. Assista quantas vezes quiser, no seu ritmo.
+          </p>
+        </div>
+
+        <div class="card-academy">
+          <div style="width: 60px; height: 60px; background: var(--gradient-academy); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <svg style="width: 30px; height: 30px; color: white;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--academy-teal); margin-bottom: 0.75rem;">Criadores Renomados</h3>
+          <p style="color: #C9D1D9; line-height: 1.6;">
+            Aprenda com profissionais que estão ativos no mercado, não apenas instrutores teóricos.
+          </p>
+        </div>
+
+        <div class="card-academy">
+          <div style="width: 60px; height: 60px; background: var(--gradient-academy); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <svg style="width: 30px; height: 30px; color: white;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--academy-teal); margin-bottom: 0.75rem;">Conteúdo Atualizado</h3>
+          <p style="color: #C9D1D9; line-height: 1.6;">
+            Novos módulos adicionados mensalmente. Mantenha-se sempre atualizado com o mercado.
+          </p>
+        </div>
+
+        <div class="card-academy">
+          <div style="width: 60px; height: 60px; background: var(--gradient-academy); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <svg style="width: 30px; height: 30px; color: white;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--academy-teal); margin-bottom: 0.75rem;">Multiplataforma</h3>
+          <p style="color: #C9D1D9; line-height: 1.6;">
+            Assista no celular, tablet ou computador. Continue de onde parou em qualquer dispositivo.
+          </p>
+        </div>
+
+        <div class="card-academy">
+          <div style="width: 60px; height: 60px; background: var(--gradient-academy); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <svg style="width: 30px; height: 30px; color: white;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--academy-teal); margin-bottom: 0.75rem;">Comunidade Ativa</h3>
+          <p style="color: #C9D1D9; line-height: 1.6;">
+            Networking com outros profissionais e acesso direto aos criadores de conteúdo.
+          </p>
+        </div>
+
+        <div class="card-academy">
+          <div style="width: 60px; height: 60px; background: var(--gradient-academy); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+            <svg style="width: 30px; height: 30px; color: white;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--academy-teal); margin-bottom: 0.75rem;">Preço Imbatível</h3>
+          <p style="color: #C9D1D9; line-height: 1.6;">
+            R$ 29,99/mês com todo conteúdo. Mais barato que um livro técnico por mês.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="section" id="categorias">
+    <div class="container">
+      <h2 class="section-title">6 Categorias Disponíveis</h2>
+      
+      <div class="grid-3">
+        <div class="categoria-card">
+          <div class="categoria-icon">🛡️</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Cyber</h3>
+          <p style="color: #8B949E; font-size: 0.95rem;">Segurança da Informação, Pentesting, Forense Digital</p>
+        </div>
+
+        <div class="categoria-card">
+          <div class="categoria-icon">🔒</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Privacidade</h3>
+          <p style="color: #8B949E; font-size: 0.95rem;">LGPD, GDPR, Privacy by Design, Compliance</p>
+        </div>
+
+        <div class="categoria-card">
+          <div class="categoria-icon">📊</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Gestão</h3>
+          <p style="color: #8B949E; font-size: 0.95rem;">Liderança, Estratégia, Gestão de Projetos, CRM</p>
+        </div>
+
+        <div class="categoria-card">
+          <div class="categoria-icon">🚀</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Empreendedorismo</h3>
+          <p style="color: #8B949E; font-size: 0.95rem;">Startups, Inovação, Pitch, Captação de Recursos</p>
+        </div>
+
+        <div class="categoria-card">
+          <div class="categoria-icon">🎯</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Mentoria Profissional</h3>
+          <p style="color: #8B949E; font-size: 0.95rem;">Carreira, Soft Skills, Saúde Mental, Networking</p>
+        </div>
+
+        <div class="categoria-card">
+          <div class="categoria-icon">💻</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 0.5rem;">Desenvolvimento</h3>
+          <p style="color: #8B949E; font-size: 0.95rem;">DevSecOps, AppSec, Código Seguro, CI/CD</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div style="max-width: 800px; margin: 0 auto;">
+        <h2 class="section-title">Perguntas Frequentes</h2>
+        
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Como funciona a assinatura?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Você paga R$ 29,99 por mês e tem acesso ilimitado a todos os cursos disponíveis na plataforma. Pode assistir quantas vezes quiser, no seu ritmo. Cancele quando quiser, sem multas ou burocracias.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Posso cancelar a qualquer momento?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Sim! Você pode cancelar sua assinatura a qualquer momento diretamente no painel de controle. Não há multa ou compromisso. Você continua com acesso até o fim do período pago.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Os cursos emitem certificado?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Os cursos da Academy emitem certificado de conclusão digital, mas não são certificações ANAB como as do Treccert. Se você busca certificação internacional reconhecida globalmente, recomendamos nossas Certificações Treccert.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Qual a diferença entre Academy e Certificações Treccert?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            A Academy (R$ 29,99/mês) é para aprendizado contínuo e prático com acesso ilimitado. As Certificações Treccert (R$ 547 a R$ 2.497) são certificações internacionais ANAB reconhecidas globalmente, ideais para crescimento de carreira formal.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Novos cursos são adicionados?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Sim! Adicionamos novos módulos e cursos mensalmente. Você tem acesso automático a todo conteúdo novo sem custo adicional.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Posso assistir no celular?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Sim! A plataforma funciona em qualquer dispositivo: celular, tablet ou computador. Seu progresso é sincronizado automaticamente entre todos os dispositivos.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Tem amostra grátis dos cursos?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Sim! Alguns módulos têm aulas de amostra gratuitas para você conhecer o estilo dos criadores antes de assinar. Acesse o catálogo e procure pelo símbolo "🎁 Amostra Grátis".
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Quem são os criadores?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            São profissionais ativos no mercado: CEOs, arquitetos de segurança, advogados de privacidade, psicoterapeutas e engenheiros. Todos com certificações e experiência comprovada. Veja perfis completos na página de Criadores.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Tem desconto para estudantes?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Atualmente não temos desconto específico para estudantes, mas o preço de R$ 29,99/mês já é muito acessível. Entre em contato conosco se você representa uma instituição de ensino.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Posso sugerir novos cursos ou criadores?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Sim! Adoramos feedback da comunidade. Entre em contato através do nosso suporte com suas sugestões de temas ou profissionais que você gostaria de ver na plataforma.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section" id="assinar" style="background: linear-gradient(135deg, var(--academy-teal) 0%, var(--academy-purple) 100%);">
+    <div class="container">
+      <div style="max-width: 800px; margin: 0 auto; text-align: center; color: white;">
+        <h2 style="font-size: 3rem; font-weight: 800; color: white; margin-bottom: 1rem;">
+          Comece Sua Jornada Hoje
+        </h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.95;">
+          Acesso ilimitado a todo conteúdo por apenas R$ 29,99/mês. Cancele quando quiser.
+        </p>
+        
+        <a href="#" class="btn" style="background: white; color: var(--academy-purple); font-size: 1.25rem; padding: 1.25rem 3rem; box-shadow: 0 8px 20px rgba(0,0,0,0.3);">
+          ASSINAR ACADEMY por R$ 29,99/mês
+        </a>
+        
+        <p style="margin-top: 1.5rem; font-size: 0.875rem; opacity: 0.9;">
+          ✓ Sem compromisso • ✓ Cancele quando quiser • ✓ Suporte em português
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+      <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        
+        <div class="footer-brand">
+          <img src="assets/brandvakt-logo-final.png"  class="footer-logo-brandvakt" alt="Brandvakt Academy">
+          <p class="footer-description">Plataforma de capacitação e expansão do conhecimento.</p>
+          
+          
+        </div>
+        <div class="footer-column">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="catalogo-academy.html">Catálogo de Cursos</a></li>
+            <li><a href="criadores.html">Instrutores</a></li>
+            <li><a href="catalogo-treccert.html">Certificados</a></li>
+            <li><a href="https://treccert.com/verify-credentials" target="_blank">Verificar Certificado</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="sobre-nos.html">Sobre Nós</a></li>
+            <li><a href="sobre-treccert.html">Sobre Parceria</a></li>
+            <li><a href="sobre-treccert.html#anab">Acreditação ANAB</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="central-ajuda.html">Central de Ajuda</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+            <li><a href="indique-conteudos.html">Indique Conteúdos</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin-bottom: 12px; color: #8B949E; text-align: center; font-size: 14px;">Parceiro Oficial <img src="assets/TRECCERT-Negative.svg" alt="Treccert" style="height: 1em; display: inline-block; vertical-align: middle; margin: 0 4px;"> no Brasil.</p>
+        <p>&copy; 2025 Brandvakt Academy. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+    // Mobile Menu
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileMenuToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Navbar Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+        mobileMenuToggle.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      }
+    });
+
+    // FAQ Toggle
+    function toggleFaq(element) {
+      const faqItem = element.parentElement;
+      faqItem.classList.toggle('active');
+    }
+  </script>
+
+  <script src="scripts/theme-toggle.js"></script>
+</body>
+</html>

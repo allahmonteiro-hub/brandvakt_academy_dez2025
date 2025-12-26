@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Brandvakt Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand-blue: #0A2463; --cyber-cyan: #00D9FF; --success-green: #06FFA5; --bg-primary: #0A0E14; --text-primary: #FFFFFF; --text-secondary: #C9D1D9; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Source Sans Pro', sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    
+    .navbar { background: rgba(10,14,20,0.95); padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 1000; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+    .catalog-header { padding: 80px 0 40px; text-align: center; }
+    .catalog-filters { display: flex; justify-content: center; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+    .filter-btn { background: rgba(255,255,255,0.1); border: none; padding: 8px 16px; border-radius: 20px; color: white; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { background: var(--cyber-cyan); color: black; }
+    
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; padding-bottom: 80px; }
+    
+    .course-card { background: #141414; border-radius: 8px; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s; }
+    .course-card:hover { transform: translateY(-5px); border-color: var(--cyber-cyan); }
+    .card-poster { height: 180px; background-size: cover; background-position: center; position: relative; }
+    .card-body { padding: 16px; }
+    .badge-treccert { background: #FFD700; color: black; font-size: 10px; padding: 2px 6px; border-radius: 2px; font-weight: 800; }
+    .instructor-avatar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--cyber-cyan); object-fit: cover; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html"><img src="https://academy.creativedd.com.br/storage/2025/04/cropped-Brandvakt-Academy-logo.png" height="32"></a>
+      <div style="display:flex; gap:16px;">
+        <a href="dashboard.html" style="color:white; text-decoration:none;">Meu Aprendizado</a>
+        <a href="login.html" style="color:white; text-decoration:none;">Entrar</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="catalog-header">
+      <h1>Explorar Conteúdo</h1>
+      <p style="color:#8B949E; margin-top:8px;">Acesso ilimitado incluído na assinatura ou compre a certificação avulsa.</p>
+    </div>
+
+    <div class="catalog-filters">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Certificações Oficiais</button>
+      <button class="filter-btn">Cybersecurity</button>
+      <button class="filter-btn">LGPD/GDPR</button>
+    </div>
+
+    <div class="grid">
+      <div class="course-card" onclick="window.location.href='curso-detalhes.html'">
+        <div class="card-poster" style="background-image: url('https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=600');">
+          <img src="allan.jpg" class="instructor-avatar" onerror="this.src='https://ui-avatars.com/api/?name=Allan+Monteiro&background=0A2463&color=fff'">
+        </div>
+        <div class="card-body">
+          <span class="badge-treccert">TRECCERT OFICIAL</span>
+          <h3 style="margin:8px 0; font-size:18px;">ISO 27001 Lead Auditor</h3>
+          <p style="color:#8B949E; font-size:12px;">Allan Monteiro</p>
+          <div style="margin-top:16px; border-top:1px solid rgba(255,255,255,0.1); padding-top:12px;">
+            <span style="color:#06FFA5; font-weight:700;">R$ 1.497</span>
+            <span style="font-size:11px; color:#8B949E; float:right; margin-top:4px;">ou Assinatura</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="window.location.href='curso-detalhes.html'">
+        <div class="card-poster" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600');">
+          <img src="luiz.jpg" class="instructor-avatar" onerror="this.src='https://ui-avatars.com/api/?name=Luiz+Coutinho&background=00D9FF&color=fff'">
+        </div>
+        <div class="card-body">
+          <span class="badge-treccert">TRECCERT OFICIAL</span>
+          <h3 style="margin:8px 0; font-size:18px;">Privacy Manager (GDPR)</h3>
+          <p style="color:#8B949E; font-size:12px;">Luiz Coutinho</p>
+          <div style="margin-top:16px; border-top:1px solid rgba(255,255,255,0.1); padding-top:12px;">
+            <span style="color:#06FFA5; font-weight:700;">R$ 1.297</span>
+            <span style="font-size:11px; color:#8B949E; float:right; margin-top:4px;">ou Assinatura</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="window.location.href='curso-detalhes.html'">
+        <div class="card-poster" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600');">
+          <img src="josean.jpg" class="instructor-avatar" onerror="this.src='https://ui-avatars.com/api/?name=Josean+Santos&background=FF6B35&color=fff'">
+        </div>
+        <div class="card-body">
+          <span style="background:var(--cyber-cyan); color:black; font-size:10px; font-weight:800; padding:2px 6px; border-radius:2px;">TÉCNICO</span>
+          <h3 style="margin:8px 0; font-size:18px;">Cloud Security AWS</h3>
+          <p style="color:#8B949E; font-size:12px;">Josean Santos</p>
+          <div style="margin-top:16px; border-top:1px solid rgba(255,255,255,0.1); padding-top:12px;">
+            <span style="color:#06FFA5; font-weight:700;">R$ 997</span>
+            <span style="font-size:11px; color:#8B949E; float:right; margin-top:4px;">ou Assinatura</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="chatbot.js"></script>
+</body>
+</html>

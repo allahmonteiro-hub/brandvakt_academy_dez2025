@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça os 5 criadores renomados da Brandvakt Academy">
+  <title>Nossos Criadores | Brandvakt Academy</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel="stylesheet" href="styles/footer.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .criador-section { padding: 5rem 0; }
+    .criador-section:nth-child(even) { background: var(--bg-secondary); }
+    .criador-profile { display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: start; max-width: 1100px; margin: 0 auto; }
+    .criador-foto-large { width: 100%; border-radius: 20px; border: 4px solid var(--academy-teal); box-shadow: 0 12px 40px rgba(0, 217, 255, 0.3); }
+    .especialidade-tag { background: rgba(0, 217, 255, 0.1); border: 1px solid var(--academy-teal); color: var(--academy-teal); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600; display: inline-block; margin: 0.25rem; }
+    .curso-destaque { background: linear-gradient(135deg, rgba(0,217,255,0.1) 0%, rgba(124,58,237,0.1) 100%); border: 2px solid var(--academy-teal); border-radius: 16px; padding: 2rem; margin: 2rem 0; }
+    @media (max-width: 768px) { .criador-profile { grid-template-columns: 1fr; text-align: center; } }
+  </style>
+  <link rel="stylesheet" href="styles/theme-toggle.css">
+</head>
+<body>
+        <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <!-- Logo & Home -->
+      <div class="navbar-brand">
+        <a href="index.html" class="navbar-logo">
+          <img src="assets/brandvakt-logo-final.png" alt="Brandvakt Academy">
+        </a>
+        <a href="login.html" class="brand-login-btn-main">Entrar</a>
+      </div>
+
+      <!-- Navigation com botões integrados -->
+      <div class="navbar-nav">
+        <!-- Seção Certificações Treccert + Botão -->
+        <div class="nav-section-wrapper">
+          <div class="nav-section nav-section-certificacoes">
+            <a href="catalogo-treccert.html" class="nav-link">Catálogo Treccert</a>
+            <a href="sobre-treccert.html" class="nav-link">Sobre Parceria</a>
+            <a href="https://treccert.com/verify-credentials" target="_blank" class="nav-link">Verificar Certificado</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="catalogo-treccert.html" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+          </div>
+        </div>
+
+        <div class="nav-section-divider"></div>
+
+        <!-- Seção Academy + Botão -->
+        <div class="nav-section-wrapper" style="margin-right: 200px !important;">
+          <div class="nav-section nav-section-academy">
+            <a href="academy-assinatura.html" class="nav-link">Assinatura R$29,99</a>
+            <a href="criadores.html" class="nav-link">Criadores</a>
+            <a href="catalogo-academy.html" class="nav-link">Conteúdo</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="academy-assinatura.html" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+          </div>
+        </div>
+
+      <!-- Mobile Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title treccert">Certificações Treccert</h3>
+        <div class="mobile-nav-links">
+          <a href="catalogo-treccert.html" class="mobile-nav-link">Catálogo Completo</a>
+          <a href="sobre-treccert.html" class="mobile-nav-link">Sobre Parceria</a>
+          <a href="https://treccert.com/verify-credentials" target="_blank" class="mobile-nav-link">Verificar Certificado</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title academy">Brandvakt Academy</h3>
+        <div class="mobile-nav-links">
+          <a href="academy-assinatura.html" class="mobile-nav-link">Assinatura R$29,99</a>
+          <a href="criadores.html" class="mobile-nav-link">Nossos Criadores</a>
+          <a href="catalogo-academy.html" class="mobile-nav-link">Todo Conteúdo</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-cta">
+        <a href="catalogo-treccert.html" class="btn btn-primary-treccert">VER CERTIFICAÇÕES</a>
+        <a href="academy-assinatura.html" class="btn btn-primary-academy">Assinar por R$29,99</a>
+      </div>
+      </div>
+      
+      </nav>
+
+
+<section style="margin-top: 100px; padding: 5rem 0; background: linear-gradient(135deg, #0D1117 0%, #1A1F26 100%); text-align: center;">
+    <div class="container">
+      <h1 style="font-size: 3.5rem; font-weight: 800; color: white; margin-bottom: 1rem;">Nossos Criadores</h1>
+      <p style="font-size: 1.25rem; color: #C9D1D9; max-width: 700px; margin: 0 auto;">Profissionais ativos no mercado compartilhando conhecimento real</p>
+    </div>
+  </section>
+
+  <section class="criador-section" id="kamila">
+    <div class="container">
+      <div class="criador-profile">
+        <div>
+          <img src="assets/criadores/Kamila.jpg" alt="Kamila Cordier" class="criador-foto-large">
+          <a href="https://linkedin.com/in/kamilacordier" target="_blank" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem; justify-content: center;">LinkedIn →</a>
+        </div>
+        <div>
+          <h2 style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">Kamila Cordier</h2>
+          <p style="font-size: 1.125rem; color: var(--academy-teal); font-weight: 600; margin-bottom: 1.5rem;">CEO Fenix Cloud | CGO MRP Solution</p>
+          <div style="margin-bottom: 1.5rem;">
+            <span class="especialidade-tag">Cloud Computing</span>
+            <span class="especialidade-tag">Inteligência Artificial</span>
+            <span class="especialidade-tag">Dados</span>
+            <span class="especialidade-tag">Governança</span>
+          </div>
+          <p style="line-height: 1.8; color: #C9D1D9; margin-bottom: 2rem;">Kamila é uma das principais referências em Cloud Computing e Transformação Digital no Brasil. Como CEO da Fenix Cloud e CGO da MRP Solution, ela lidera projetos de governança de dados e implementação de IA para grandes corporações.</p>
+          <div class="curso-destaque">
+            <h3 style="font-size: 1.75rem; font-weight: 700; color: white; margin-bottom: 1rem;">Como Criar sua Estratégia Comercial, Marketing e CRM</h3>
+            <p style="color: #C9D1D9; margin-bottom: 1rem;">Aprenda a estruturar estratégias comerciais efetivas, implementar processos de marketing e gerenciar relacionamento com clientes.</p>
+            <div style="display: flex; gap: 2rem; color: #8B949E; font-size: 0.875rem;">
+              <span>📚 8 módulos</span><span>⏱️ 12 horas</span><span>📊 Gestão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="criador-section" id="marcelo">
+    <div class="container">
+      <div class="criador-profile">
+        <div>
+          <img src="assets/criadores/Marcelo.jpg" alt="Marcelo Manenti" class="criador-foto-large">
+          <a href="https://linkedin.com/in/marcelomanenti-cissp-cism-pmp-58a7066" target="_blank" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem; justify-content: center;">LinkedIn →</a>
+        </div>
+        <div>
+          <h2 style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">Marcelo Manenti</h2>
+          <p style="font-size: 1.125rem; color: var(--academy-teal); font-weight: 600; margin-bottom: 1.5rem;">Senior Cyber Security Architect | CISSP, CISM, PMP</p>
+          <div style="margin-bottom: 1.5rem;">
+            <span class="especialidade-tag">Cyber Security</span>
+            <span class="especialidade-tag">ISO 27001</span>
+            <span class="especialidade-tag">COBIT</span>
+            <span class="especialidade-tag">Risk Management</span>
+          </div>
+          <p style="line-height: 1.8; color: #C9D1D9; margin-bottom: 2rem;">Marcelo é um dos profissionais mais certificados em segurança da informação no Brasil. Com certificações CISSP, CISM e PMP, ele construiu sua carreira implementando frameworks de segurança como ISO 27001 e COBIT.</p>
+          <div class="curso-destaque">
+            <h3 style="font-size: 1.75rem; font-weight: 700; color: white; margin-bottom: 1rem;">Como se Preparar para Certificações em Segurança da Informação</h3>
+            <p style="color: #C9D1D9; margin-bottom: 1rem;">Guia completo de preparação para as principais certificações do mercado: CISSP, CISM, CISA.</p>
+            <div style="display: flex; gap: 2rem; color: #8B949E; font-size: 0.875rem;">
+              <span>📚 10 módulos</span><span>⏱️ 16 horas</span><span>🛡️ Cyber</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="criador-section" id="susana">
+    <div class="container">
+      <div class="criador-profile">
+        <div>
+          <img src="assets/criadores/Susana.jpg" alt="Susana Leone" class="criador-foto-large">
+          <a href="https://linkedin.com/in/susanaleone" target="_blank" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem; justify-content: center;">LinkedIn →</a>
+        </div>
+        <div>
+          <h2 style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">Susana Leone</h2>
+          <p style="font-size: 1.125rem; color: var(--academy-teal); font-weight: 600; margin-bottom: 1.5rem;">Privacy Program Manager | CIPP-E | Data Protection Attorney</p>
+          <div style="margin-bottom: 1.5rem;">
+            <span class="especialidade-tag">LGPD</span>
+            <span class="especialidade-tag">GDPR</span>
+            <span class="especialidade-tag">Privacy by Design</span>
+            <span class="especialidade-tag">CCPA</span>
+          </div>
+          <p style="line-height: 1.8; color: #C9D1D9; margin-bottom: 2rem;">Susana é advogada especializada em proteção de dados e Privacy Program Manager com certificação CIPP-E. Ela atua na implementação de programas de privacidade em conformidade com LGPD, GDPR e CCPA.</p>
+          <div class="curso-destaque">
+            <h3 style="font-size: 1.75rem; font-weight: 700; color: white; margin-bottom: 1rem;">Certificação IAPP: Como se Preparar (CIPP-E, CIPP-US)</h3>
+            <p style="color: #C9D1D9; margin-bottom: 1rem;">Preparação completa para as certificações IAPP, incluindo GDPR, LGPD e melhores práticas de privacidade.</p>
+            <div style="display: flex; gap: 2rem; color: #8B949E; font-size: 0.875rem;">
+              <span>📚 12 módulos</span><span>⏱️ 20 horas</span><span>🔒 Privacidade</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="criador-section" id="ivens">
+    <div class="container">
+      <div class="criador-profile">
+        <div>
+          <img src="assets/criadores/Ivens.jpg" alt="Ivens Pereira Fonseca" class="criador-foto-large">
+          <a href="https://linkedin.com/in/ivens-pereirafonseca-683401177" target="_blank" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem; justify-content: center;">LinkedIn →</a>
+        </div>
+        <div>
+          <h2 style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">Ivens Pereira Fonseca</h2>
+          <p style="font-size: 1.125rem; color: var(--academy-teal); font-weight: 600; margin-bottom: 1.5rem;">Psicoterapeuta | Especialista em Saúde Mental</p>
+          <div style="margin-bottom: 1.5rem;">
+            <span class="especialidade-tag">TCC</span>
+            <span class="especialidade-tag">Saúde Mental</span>
+            <span class="especialidade-tag">Desenvolvimento Pessoal</span>
+            <span class="especialidade-tag">Gestão de Carreira</span>
+          </div>
+          <p style="line-height: 1.8; color: #C9D1D9; margin-bottom: 2rem;">Ivens é psicoterapeuta especializado em Terapia Cognitivo-Comportamental (TCC) e desenvolvimento humano. Com anos de experiência atendendo profissionais de tecnologia, ele entende os desafios únicos da área.</p>
+          <div class="curso-destaque">
+            <h3 style="font-size: 1.75rem; font-weight: 700; color: white; margin-bottom: 1rem;">Como Ser uma Pessoa e um Profissional Melhor</h3>
+            <p style="color: #C9D1D9; margin-bottom: 1rem;">Desenvolvimento pessoal e profissional através da TCC. Técnicas práticas para gerenciar estresse e melhorar relacionamentos.</p>
+            <div style="display: flex; gap: 2rem; color: #8B949E; font-size: 0.875rem;">
+              <span>📚 8 módulos</span><span>⏱️ 10 horas</span><span>🎯 Mentoria</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="criador-section" id="raphael">
+    <div class="container">
+      <div class="criador-profile">
+        <div>
+          <img src="assets/criadores/Raphael.jpg" alt="Raphael Rego" class="criador-foto-large">
+          <a href="https://linkedin.com/in/raphaelcarlosr" target="_blank" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem; justify-content: center;">LinkedIn →</a>
+        </div>
+        <div>
+          <h2 style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">Raphael Rego</h2>
+          <p style="font-size: 1.125rem; color: var(--academy-teal); font-weight: 600; margin-bottom: 1.5rem;">AI Security Engineer | DevSecOps Specialist</p>
+          <div style="margin-bottom: 1.5rem;">
+            <span class="especialidade-tag">DevSecOps</span>
+            <span class="especialidade-tag">AppSec</span>
+            <span class="especialidade-tag">AI Security</span>
+            <span class="especialidade-tag">SAST/DAST</span>
+          </div>
+          <p style="line-height: 1.8; color: #C9D1D9; margin-bottom: 2rem;">Raphael é AI Security Engineer especializado em integrar segurança em processos DevOps. Com expertise em SAST, DAST, análise de dependências e segurança de containers, ele ajuda equipes a construir software seguro.</p>
+          <div class="curso-destaque">
+            <h3 style="font-size: 1.75rem; font-weight: 700; color: white; margin-bottom: 1rem;">DevSecOps na Prática</h3>
+            <p style="color: #C9D1D9; margin-bottom: 1rem;">Integre segurança no ciclo de desenvolvimento. Aprenda a implementar pipelines CI/CD seguros e gerenciar vulnerabilidades.</p>
+            <div style="display: flex; gap: 2rem; color: #8B949E; font-size: 0.875rem;">
+              <span>📚 14 módulos</span><span>⏱️ 18 horas</span><span>💻 Desenvolvimento</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 4rem 0; background: linear-gradient(135deg, var(--academy-teal) 0%, var(--academy-purple) 100%); text-align: center;">
+    <div class="container">
+      <h2 style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 1rem;">Aprenda com Todos Eles</h2>
+      <p style="font-size: 1.25rem; color: white; margin-bottom: 2rem; opacity: 0.95;">Acesso ilimitado por apenas R$ 29,99/mês</p>
+      <a href="academy-assinatura.html" class="btn" style="background: white; color: var(--academy-purple); font-size: 1.125rem;">ASSINAR ACADEMY</a>
+    </div>
+  </section>
+
+      <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        
+        <div class="footer-brand">
+          <img src="assets/brandvakt-logo-final.png"  class="footer-logo-brandvakt" alt="Brandvakt Academy">
+          <p class="footer-description">Plataforma de capacitação e expansão do conhecimento.</p>
+          
+          
+        </div>
+        <div class="footer-column">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="catalogo-academy.html">Catálogo de Cursos</a></li>
+            <li><a href="criadores.html">Instrutores</a></li>
+            <li><a href="catalogo-treccert.html">Certificados</a></li>
+            <li><a href="https://treccert.com/verify-credentials" target="_blank">Verificar Certificado</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="sobre-nos.html">Sobre Nós</a></li>
+            <li><a href="sobre-treccert.html">Sobre Parceria</a></li>
+            <li><a href="sobre-treccert.html#anab">Acreditação ANAB</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="central-ajuda.html">Central de Ajuda</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+            <li><a href="indique-conteudos.html">Indique Conteúdos</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin-bottom: 12px; color: #8B949E; text-align: center; font-size: 14px;">Parceiro Oficial <img src="assets/TRECCERT-Negative.svg" alt="Treccert" style="height: 1em; display: inline-block; vertical-align: middle; margin: 0 4px;"> no Brasil.</p>
+        <p>&copy; 2025 Brandvakt Academy. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileMenuToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+
+  <script src="scripts/theme-toggle.js"></script>
+</body>
+</html>

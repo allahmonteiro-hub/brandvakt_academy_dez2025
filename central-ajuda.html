@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Ajuda | Brandvakt Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand-blue: #0A2463; --cyber-cyan: #00A99D; --bg-primary: #0A0E14; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Source Sans Pro', sans-serif; background: var(--bg-primary); color: white; }
+    .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(10,14,20,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); height: 80px; display: flex; align-items: center; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    .nav-content { display: flex; justify-content: space-between; align-items: center; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .home-icon { width: 32px; height: 32px; background: rgba(0,217,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; cursor: pointer; }
+    .home-icon:hover { background: rgba(0,217,255,0.2); transform: scale(1.1); }
+    .home-icon svg { width: 18px; height: 18px; stroke: var(--cyber-cyan); }
+    .hero { padding: 140px 0 80px; text-align: center; }
+    .page-title { font-family: 'Inter'; font-size: 48px; font-weight: 800; margin-bottom: 16px; background: linear-gradient(135deg, #FFFFFF, var(--cyber-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .search-bar { max-width: 700px; margin: 32px auto; position: relative; }
+    .search-bar input { width: 100%; padding: 20px 60px 20px 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white; font-size: 16px; }
+    .search-bar button { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: linear-gradient(135deg, var(--brand-blue), var(--cyber-cyan)); border: none; padding: 10px 20px; border-radius: 8px; color: white; font-weight: 700; cursor: pointer; }
+    .faq-section { padding: 60px 0; }
+    .faq-grid { display: grid; grid-template-columns: 250px 1fr; gap: 40px; }
+    .faq-categories { position: sticky; top: 100px; height: fit-content; }
+    .category-btn { width: 100%; padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; color: #C9D1D9; text-align: left; margin-bottom: 8px; cursor: pointer; transition: all 0.3s; font-size: 14px; font-weight: 600; }
+    .category-btn:hover, .category-btn.active { background: rgba(0,217,255,0.1); border-color: var(--cyber-cyan); color: var(--cyber-cyan); }
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden; }
+    .faq-question { padding: 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 16px; transition: all 0.3s; }
+    .faq-question:hover { background: rgba(255,255,255,0.03); }
+    .faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: all 0.3s; color: #C9D1D9; line-height: 1.8; }
+    .faq-answer.active { padding: 0 24px 24px; max-height: 500px; }
+    .faq-icon { transition: transform 0.3s; }
+    .faq-icon.active { transform: rotate(180deg); }
+    .contact-cta { background: rgba(0,217,255,0.05); border: 1px solid rgba(0,217,255,0.2); border-radius: 16px; padding: 48px; text-align: center; margin-top: 60px; }
+    .footer { margin-top: 80px; padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #8B949E; font-size: 14px; }
+    @media (max-width: 1024px) { .faq-grid { grid-template-columns: 1fr; } .faq-categories { position: static; } }
+  </style>
+  <link rel="stylesheet" href="styles/theme-toggle.css">
+</head>
+<body>
+        <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <!-- Logo & Home -->
+      <div class="navbar-brand">
+        <a href="index.html" class="navbar-logo">
+          <img src="assets/brandvakt-logo-final.png" alt="Brandvakt Academy">
+        </a>
+        <a href="login.html" class="brand-login-btn-main">Entrar</a>
+      </div>
+
+      <!-- Navigation com botões integrados -->
+      <div class="navbar-nav">
+        <!-- Seção Certificações Treccert + Botão -->
+        <div class="nav-section-wrapper">
+          <div class="nav-section nav-section-certificacoes">
+            <a href="catalogo-treccert.html" class="nav-link">Catálogo Treccert</a>
+            <a href="sobre-treccert.html" class="nav-link">Sobre Parceria</a>
+            <a href="https://treccert.com/verify-credentials" target="_blank" class="nav-link">Verificar Certificado</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="catalogo-treccert.html" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+          </div>
+        </div>
+
+        <div class="nav-section-divider"></div>
+
+        <!-- Seção Academy + Botão -->
+        <div class="nav-section-wrapper" style="margin-right: 200px !important;">
+          <div class="nav-section nav-section-academy">
+            <a href="academy-assinatura.html" class="nav-link">Assinatura R$29,99</a>
+            <a href="criadores.html" class="nav-link">Criadores</a>
+            <a href="catalogo-academy.html" class="nav-link">Conteúdo</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="academy-assinatura.html" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+          </div>
+        </div>
+
+      <!-- Mobile Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title treccert">Certificações Treccert</h3>
+        <div class="mobile-nav-links">
+          <a href="catalogo-treccert.html" class="mobile-nav-link">Catálogo Completo</a>
+          <a href="sobre-treccert.html" class="mobile-nav-link">Sobre Parceria</a>
+          <a href="https://treccert.com/verify-credentials" target="_blank" class="mobile-nav-link">Verificar Certificado</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title academy">Brandvakt Academy</h3>
+        <div class="mobile-nav-links">
+          <a href="academy-assinatura.html" class="mobile-nav-link">Assinatura R$29,99</a>
+          <a href="criadores.html" class="mobile-nav-link">Nossos Criadores</a>
+          <a href="catalogo-academy.html" class="mobile-nav-link">Todo Conteúdo</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-cta">
+        <a href="catalogo-treccert.html" class="btn btn-primary-treccert">VER CERTIFICAÇÕES</a>
+        <a href="academy-assinatura.html" class="btn btn-primary-academy">Assinar por R$29,99</a>
+      </div>
+      </div>
+      
+      </nav>
+
+
+<div class="hero">
+    <div class="container">
+      <h1 class="page-title">Central de Ajuda</h1>
+      <p style="color: #8B949E; font-size: 18px;">Como podemos ajudar você hoje?</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar dúvidas...">
+        <button>Buscar</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-grid">
+        <!-- Categories -->
+        <div class="faq-categories">
+          <button class="category-btn active" onclick="filterFAQ('certificacao')">🎓 Certificação</button>
+          <button class="category-btn" onclick="filterFAQ('cursos')">📚 Cursos</button>
+          <button class="category-btn" onclick="filterFAQ('pagamento')">💳 Pagamento</button>
+          <button class="category-btn" onclick="filterFAQ('plataforma')">💻 Plataforma</button>
+          <button class="category-btn" onclick="filterFAQ('suporte')">🆘 Suporte</button>
+        </div>
+
+        <!-- FAQ List -->
+        <div class="faq-list" id="faqList">
+          <!-- Certificação -->
+          <div class="faq-item" data-category="certificacao">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Meu certificado é reconhecido internacionalmente?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              Sim! Todos os certificados emitidos pela Brandvakt Academy são credenciados pela Treccert com acreditação ANAB ISO/IEC 17024, reconhecida em mais de 100 países. Isso significa que seu certificado tem o mesmo nível de reconhecimento de certificações como CISSP, CISM e CEH.
+            </div>
+          </div>
+
+          <div class="faq-item" data-category="certificacao">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Como faço para verificar a autenticidade do meu certificado?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              Você pode verificar em nossa página "Verificar Certificado" informando o código e dígito verificador. Além disso, todos os certificados podem ser verificados diretamente no site oficial da Treccert: treccert.com/verify-credentials
+            </div>
+          </div>
+
+          <div class="faq-item" data-category="certificacao">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Quanto tempo demora para receber o certificado após aprovação?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              Após aprovação no exame oficial Treccert, seu certificado digital é emitido em até 7 dias úteis. Você receberá um email com o certificado em PDF e instruções para verificação online.
+            </div>
+          </div>
+
+          <!-- Cursos -->
+          <div class="faq-item" data-category="cursos">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Posso acessar o curso por quanto tempo?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              Você tem acesso vitalício ao conteúdo do curso! Isso significa que pode estudar no seu ritmo e revisar o material quantas vezes quiser, sem data de expiração.
+            </div>
+          </div>
+
+          <div class="faq-item" data-category="cursos">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Os cursos têm aulas ao vivo?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <strong>Sim!</strong> Oferecemos múltiplas modalidades de ensino:
+              <br><br>
+              <strong>📹 Cursos Online Sob Demanda:</strong> Conteúdo gravado disponível 24/7 para você estudar no seu ritmo.
+              <br><br>
+              <strong>🎓 Turmas ao Vivo Online:</strong> Aulas síncronas com instrutores via videoconferência, com interação em tempo real.
+              <br><br>
+              <strong>🏢 Turmas Presenciais:</strong> Aulas ao vivo em nossa sede ou em locais parceiros, com networking e prática hands-on.
+              <br><br>
+              <strong>🏭 Cursos In-Company:</strong> Treinamentos personalizados na sede da sua empresa, adaptados às necessidades específicas do seu time.
+              <br><br>
+              Entre em contato para saber as próximas turmas ao vivo e solicitar orçamento para treinamento corporativo!
+            </div>
+          </div>
+
+          <!-- Pagamento -->
+          <div class="faq-item" data-category="pagamento">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Quais formas de pagamento são aceitas?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              Aceitamos cartão de crédito (Visa, Mastercard, Elo, Amex), PIX, boleto bancário e PayPal. Para empresas, também oferecemos pagamento via faturamento.
+            </div>
+          </div>
+
+          <div class="faq-item" data-category="pagamento">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Posso parcelar o curso?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              Sim! Oferecemos parcelamento em até 12x sem juros no cartão de crédito. O valor da certificação Treccert ANAB está incluso no preço do curso.
+            </div>
+          </div>
+
+          <!-- Plataforma -->
+          <div class="faq-item" data-category="plataforma">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Posso assistir pelo celular ou tablet?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              Sim! Nossa plataforma é 100% responsiva e funciona perfeitamente em computadores, tablets e smartphones. Você pode estudar de qualquer dispositivo com acesso à internet.
+            </div>
+          </div>
+
+          <div class="faq-item" data-category="plataforma">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Posso baixar as aulas para assistir offline?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              No momento, as aulas precisam ser assistidas online. No entanto, todos os materiais de apoio (PDFs, slides, exercícios) podem ser baixados para estudo offline.
+            </div>
+          </div>
+
+          <!-- Suporte -->
+          <div class="faq-item" data-category="suporte">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>Como entro em contato com o suporte?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              Você pode entrar em contato através do email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7c0f090c130e08193c1e0e1d12180a1d1708521f1311">[email&#160;protected]</a> ou pelo formulário na página "Contato". Nosso tempo de resposta é de até 24 horas úteis.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact CTA -->
+      <div class="contact-cta">
+        <h2 style="font-size: 32px; margin-bottom: 16px; color: var(--cyber-cyan);">Não encontrou sua resposta?</h2>
+        <p style="color: #8B949E; margin-bottom: 32px; font-size: 18px;">Nossa equipe está pronta para ajudar você!</p>
+        <a href="contato.html" style="padding: 16px 40px; background: linear-gradient(135deg, var(--brand-blue), var(--cyber-cyan)); color: white; border-radius: 8px; font-weight: 700; text-decoration: none; display: inline-block;">Fale Conosco</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="container">
+      <p>&copy; 2025 Brandvakt Academy - Parceiro Autorizado Treccert | Acreditação ANAB ISO/IEC 17024</p>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    function toggleFAQ(element) {
+      const answer = element.nextElementSibling;
+      const icon = element.querySelector('.faq-icon');
+      answer.classList.toggle('active');
+      icon.classList.toggle('active');
+    }
+
+    function filterFAQ(category) {
+      // Update active button
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // Filter FAQ items
+      document.querySelectorAll('.faq-item').forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+<!-- FOOTER -->
+<footer style="margin-top: 120px; padding: 60px 0 40px; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(21,25,33,0.5);">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px;">
+      <div>
+        <img src="assets/brandvakt-logo-final.png"  alt="Brandvakt" style="margin-bottom: 20px;">
+        <p style="color: #8B949E; font-size: 14px; line-height: 1.7; margin-bottom: 24px;">Plataforma de certificações internacionais em Cybersecurity, Compliance e Gestão de TI. Parceiro Oficial <img src="assets/TRECCERT-Negative.svg" alt="Treccert" style="height: 1em; display: inline-block; vertical-align: middle; margin: 0 4px;"> no Brasil.</p>
+        <div style="padding: 16px; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px;">
+          <img src="logo_ANAB.png" alt="ANAB" style="height: 50px; margin-bottom: 8px;">
+          <p style="font-size: 11px; color: #FFD700; line-height: 1.4;">Brandvakt Academy é parceira autorizada da Treccert, a única certificadora ANAB-accredited para ISO 27001 no mundo.</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Plataforma</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="catalogo.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Catálogo de Cursos</a></li>
+          <li style="margin-bottom: 12px;"><a href="index.html#instrutores" style="color: #8B949E; text-decoration: none; font-size: 14px;">Instrutores</a></li>
+          <li style="margin-bottom: 12px;"><a href="certificados.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Certificados</a></li>
+          <li style="margin-bottom: 12px;"><a href="verificar-certificado.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Verificar Certificado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Empresa</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="sobre.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Sobre Nós</a></li>
+          <li style="margin-bottom: 12px;"><a href="parceria-treccert.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Parceria Treccert</a></li>
+          <li style="margin-bottom: 12px;"><a href="https://treccert.com/verify-credentials" target="_blank" style="color: #8B949E; text-decoration: none; font-size: 14px;">Acreditação ANAB</a></li>
+          <li style="margin-bottom: 12px;"><a href="blog.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Suporte</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="ajuda.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Central de Ajuda</a></li>
+          <li style="margin-bottom: 12px;"><a href="contato.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Contato</a></li>
+          <li style="margin-bottom: 12px;"><a href="verificar-certificado.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Verificar Autenticidade</a></li>
+          <li style="margin-bottom: 12px;"><a href="privacidade.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #8B949E; font-size: 13px;">
+
+      <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        
+        <div class="footer-brand">
+          <img src="assets/brandvakt-logo-final.png"  class="footer-logo-brandvakt" alt="Brandvakt Academy">
+          <p class="footer-description">Plataforma de capacitação e expansão do conhecimento.</p>
+          
+          
+        </div>
+        <div class="footer-column">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="catalogo-academy.html">Catálogo de Cursos</a></li>
+            <li><a href="criadores.html">Instrutores</a></li>
+            <li><a href="catalogo-treccert.html">Certificados</a></li>
+            <li><a href="https://treccert.com/verify-credentials" target="_blank">Verificar Certificado</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="sobre-nos.html">Sobre Nós</a></li>
+            <li><a href="sobre-treccert.html">Sobre Parceria</a></li>
+            <li><a href="sobre-treccert.html#anab">Acreditação ANAB</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="central-ajuda.html">Central de Ajuda</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+            <li><a href="indique-conteudos.html">Indique Conteúdos</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin-bottom: 12px; color: #8B949E; text-align: center; font-size: 14px;">Parceiro Oficial <img src="assets/TRECCERT-Negative.svg" alt="Treccert" style="height: 1em; display: inline-block; vertical-align: middle; margin: 0 4px;"> no Brasil.</p>
+        <p>&copy; 2025 Brandvakt Academy. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+

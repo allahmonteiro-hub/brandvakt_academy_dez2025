@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indique Conteúdos | Brandvakt Academy</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel="stylesheet" href="styles/footer.css">
+  <link rel="stylesheet" href="styles/theme-toggle.css">
+</head>
+<body>
+        <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <!-- Logo & Home -->
+      <div class="navbar-brand">
+        <a href="index.html" class="navbar-logo">
+          <img src="assets/brandvakt-logo-final.png" alt="Brandvakt Academy">
+        </a>
+        <a href="login.html" class="brand-login-btn-main">Entrar</a>
+      </div>
+
+      <!-- Navigation com botões integrados -->
+      <div class="navbar-nav">
+        <!-- Seção Certificações Treccert + Botão -->
+        <div class="nav-section-wrapper">
+          <div class="nav-section nav-section-certificacoes">
+            <a href="catalogo-treccert.html" class="nav-link">Catálogo Treccert</a>
+            <a href="sobre-treccert.html" class="nav-link">Sobre Parceria</a>
+            <a href="https://treccert.com/verify-credentials" target="_blank" class="nav-link">Verificar Certificado</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="catalogo-treccert.html" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+          </div>
+        </div>
+
+        <div class="nav-section-divider"></div>
+
+        <!-- Seção Academy + Botão -->
+        <div class="nav-section-wrapper" style="margin-right: 200px !important;">
+          <div class="nav-section nav-section-academy">
+            <a href="academy-assinatura.html" class="nav-link">Assinatura R$29,99</a>
+            <a href="criadores.html" class="nav-link">Criadores</a>
+            <a href="catalogo-academy.html" class="nav-link">Conteúdo</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="academy-assinatura.html" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+          </div>
+        </div>
+
+      <!-- Mobile Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title treccert">Certificações Treccert</h3>
+        <div class="mobile-nav-links">
+          <a href="catalogo-treccert.html" class="mobile-nav-link">Catálogo Completo</a>
+          <a href="sobre-treccert.html" class="mobile-nav-link">Sobre Parceria</a>
+          <a href="https://treccert.com/verify-credentials" target="_blank" class="mobile-nav-link">Verificar Certificado</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title academy">Brandvakt Academy</h3>
+        <div class="mobile-nav-links">
+          <a href="academy-assinatura.html" class="mobile-nav-link">Assinatura R$29,99</a>
+          <a href="criadores.html" class="mobile-nav-link">Nossos Criadores</a>
+          <a href="catalogo-academy.html" class="mobile-nav-link">Todo Conteúdo</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-cta">
+        <a href="catalogo-treccert.html" class="btn btn-primary-treccert">VER CERTIFICAÇÕES</a>
+        <a href="academy-assinatura.html" class="btn btn-primary-academy">Assinar por R$29,99</a>
+      </div>
+      </div>
+      
+      </nav>
+
+
+<!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">
+        Indique <span class="hero-highlight">Conteúdos</span>
+      </h1>
+      <p class="hero-subtitle">
+        Sua opinião molda o futuro da Brandvakt Academy. Sugira temas, instrutores e conteúdos que você gostaria de aprender.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="section">
+    <div class="container">
+      
+      <div class="suggestion-grid">
+        
+        <!-- FORMULÁRIO -->
+        <div class="suggestion-form-container">
+          <div class="card">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.75rem;">Envie sua Sugestão</h2>
+            
+            <form id="suggestionForm" class="suggestion-form">
+              
+              <div class="form-group">
+                <label for="name" class="form-label">Seu Nome</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Como devemos te chamar?" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="seu@email.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="category" class="form-label">Categoria</label>
+                <select id="category" name="category" class="form-input" required>
+                  <option value="">Selecione uma categoria...</option>
+                  <option value="cyber">🔐 Cybersecurity</option>
+                  <option value="privacy">🛡️ Privacy & Compliance</option>
+                  <option value="management">💼 Gestão & Liderança</option>
+                  <option value="entrepreneurship">🚀 Empreendedorismo</option>
+                  <option value="mentoring">🎯 Mentoria Profissional</option>
+                  <option value="development">💻 Desenvolvimento & DevSecOps</option>
+                  <option value="other">✨ Outra Categoria</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contentType" class="form-label">Tipo de Conteúdo</label>
+                <select id="contentType" name="contentType" class="form-input" required>
+                  <option value="">Selecione o formato...</option>
+                  <option value="course">📚 Curso Completo</option>
+                  <option value="workshop">🎪 Workshop (Live)</option>
+                  <option value="masterclass">🎓 Masterclass</option>
+                  <option value="webinar">📹 Webinar</option>
+                  <option value="article">📝 Artigo/Tutorial</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="suggestion" class="form-label">Descreva sua Sugestão</label>
+                <textarea id="suggestion" name="suggestion" class="form-textarea" rows="6" 
+                  placeholder="Ex: Gostaria de um curso sobre LGPD para pequenas empresas, com casos práticos e templates prontos..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="instructor" class="form-label">Sugestão de Instrutor (Opcional)</label>
+                <input type="text" id="instructor" name="instructor" class="form-input" 
+                  placeholder="Conhece alguém que domina o assunto?">
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                Enviar Sugestão
+              </button>
+
+            </form>
+
+            <div id="successMessage" class="success-message" style="display: none; margin-top: 1.5rem; padding: 1rem; background: rgba(0, 217, 255, 0.1); border: 1px solid #00A99D; border-radius: 8px; color: #00A99D; text-align: center;">
+              ✅ Sugestão enviada com sucesso! Obrigado por contribuir com a Academia.
+            </div>
+
+          </div>
+        </div>
+
+        <!-- INFO LATERAL -->
+        <div class="suggestion-info">
+          
+          <div class="info-card" style="background: rgba(0, 217, 255, 0.05); border: 1px solid rgba(0, 217, 255, 0.2); padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+            <h3 style="color: #00A99D; margin-bottom: 1rem; font-size: 1.25rem;">💡 Por que sua opinião importa?</h3>
+            <ul style="list-style: none; padding: 0; line-height: 1.8; color: var(--text-secondary);">
+              <li style="margin-bottom: 0.75rem;">✅ Ajuda a criar conteúdo relevante para você</li>
+              <li style="margin-bottom: 0.75rem;">✅ Identifica lacunas no mercado</li>
+              <li style="margin-bottom: 0.75rem;">✅ Conecta instrutores com públicos interessados</li>
+              <li style="margin-bottom: 0.75rem;">✅ Prioriza temas com alta demanda</li>
+            </ul>
+          </div>
+
+          <div class="info-card" style="background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.2); padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+            <h3 style="color: #FFD700; margin-bottom: 1rem; font-size: 1.25rem;">🎯 Sugestões mais votadas</h3>
+            <ol style="padding-left: 1.25rem; line-height: 1.8; color: var(--text-secondary);">
+              <li style="margin-bottom: 0.5rem;">Gestão de Vulnerabilidades com IA</li>
+              <li style="margin-bottom: 0.5rem;">LGPD para Startups</li>
+              <li style="margin-bottom: 0.5rem;">DevSecOps na Prática</li>
+              <li style="margin-bottom: 0.5rem;">OKRs para Equipes de TI</li>
+            </ol>
+          </div>
+
+          <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.1); padding: 2rem; border-radius: 12px;">
+            <h3 style="margin-bottom: 1rem; font-size: 1.25rem;">📊 Estatísticas</h3>
+            <div style="line-height: 2; color: var(--text-secondary);">
+              <div style="margin-bottom: 0.5rem;">
+                <span style="color: #00A99D; font-weight: 600;">127</span> sugestões recebidas
+              </div>
+              <div style="margin-bottom: 0.5rem;">
+                <span style="color: #FFD700; font-weight: 600;">23</span> conteúdos criados
+              </div>
+              <div>
+                <span style="color: #06FFA5; font-weight: 600;">8</span> em desenvolvimento
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+      <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        
+        <div class="footer-brand">
+          <img src="assets/brandvakt-logo-final.png"  class="footer-logo-brandvakt" alt="Brandvakt Academy">
+          <p class="footer-description">Plataforma de capacitação e expansão do conhecimento.</p>
+          
+          
+        </div>
+        <div class="footer-column">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="catalogo-academy.html">Catálogo de Cursos</a></li>
+            <li><a href="criadores.html">Instrutores</a></li>
+            <li><a href="catalogo-treccert.html">Certificados</a></li>
+            <li><a href="https://treccert.com/verify-credentials" target="_blank">Verificar Certificado</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="sobre-nos.html">Sobre Nós</a></li>
+            <li><a href="sobre-treccert.html">Sobre Parceria</a></li>
+            <li><a href="sobre-treccert.html#anab">Acreditação ANAB</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="central-ajuda.html">Central de Ajuda</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+            <li><a href="indique-conteudos.html">Indique Conteúdos</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin-bottom: 12px; color: #8B949E; text-align: center; font-size: 14px;">Parceiro Oficial <img src="assets/TRECCERT-Negative.svg" alt="Treccert" style="height: 1em; display: inline-block; vertical-align: middle; margin: 0 4px;"> no Brasil.</p>
+        <p>&copy; 2025 Brandvakt Academy. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+<!-- SCRIPTS -->
+  <script src="scripts/navbar.js"></script>
+  <script>
+    document.getElementById('suggestionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Simulação de envio
+      setTimeout(() => {
+        document.getElementById('successMessage').style.display = 'block';
+        document.getElementById('suggestionForm').reset();
+        
+        setTimeout(() => {
+          document.getElementById('successMessage').style.display = 'none';
+        }, 5000);
+      }, 500);
+    });
+  </script>
+
+  <style>
+    .suggestion-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--academy-teal);
+      box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    @media (max-width: 1024px) {
+      .suggestion-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Brandvakt Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand-blue: #0A2463; --cyber-cyan: #00A99D; --success-green: #06FFA5; --bg-primary: #0A0E14; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Source Sans Pro', sans-serif; background: var(--bg-primary); color: white; }
+    
+    /* Navbar */
+    .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(10,14,20,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); height: 80px; display: flex; align-items: center; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    .nav-content { display: flex; justify-content: space-between; align-items: center; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .home-icon { width: 32px; height: 32px; background: rgba(0,217,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; cursor: pointer; }
+    .home-icon:hover { background: rgba(0,217,255,0.2); transform: scale(1.1); }
+    .home-icon svg { width: 18px; height: 18px; stroke: var(--cyber-cyan); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: #C9D1D9; text-decoration: none; font-weight: 600; font-size: 14px; position: relative; padding: 8px 0; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--cyber-cyan); box-shadow: 0 0 10px var(--cyber-cyan); transition: width 0.3s ease; }
+    .nav-links a:hover::after { width: 100%; }
+    
+    /* Main Content */
+    .main-content { padding: 120px 0 80px; min-height: 100vh; }
+    .blog-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+    
+    /* Hero */
+    .page-header { text-align: center; margin-bottom: 60px; }
+    .page-title { font-family: 'Inter'; font-size: 48px; font-weight: 800; margin-bottom: 16px; background: linear-gradient(135deg, #FFFFFF, var(--cyber-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    /* Blog Posts */
+    .blog-posts { display: flex; flex-direction: column; gap: 32px; }
+    .blog-post { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; transition: all 0.3s; cursor: pointer; }
+    .blog-post:hover { transform: translateY(-4px); border-color: var(--cyber-cyan); box-shadow: 0 8px 32px rgba(0,217,255,0.2); }
+    .post-image { width: 100%; height: 250px; background: linear-gradient(135deg, #0A2463, #00A99D); position: relative; overflow: hidden; }
+    .post-image::after { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M10 10h20v20h-20z" fill="rgba(255,255,255,0.03)"/></svg>'); }
+    .post-content { padding: 32px; }
+    .post-meta { display: flex; gap: 24px; margin-bottom: 16px; font-size: 14px; color: #8B949E; }
+    .post-title { font-size: 24px; font-weight: 700; margin-bottom: 12px; color: white; }
+    .post-excerpt { color: #C9D1D9; font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag { padding: 4px 12px; background: rgba(0,217,255,0.1); border: 1px solid rgba(0,217,255,0.2); border-radius: 12px; font-size: 12px; color: var(--cyber-cyan); }
+    .read-more { color: var(--cyber-cyan); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    
+    /* Sidebar */
+    .sidebar { position: sticky; top: 100px; height: fit-content; }
+    .sidebar-section { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .sidebar-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--cyber-cyan); }
+    .search-input { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-size: 14px; }
+    .category-list { list-style: none; }
+    .category-list li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .category-list li:last-child { border-bottom: none; }
+    .category-list a { color: #C9D1D9; text-decoration: none; display: flex; justify-content: space-between; transition: color 0.3s; }
+    .category-list a:hover { color: var(--cyber-cyan); }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-cloud .tag { cursor: pointer; transition: all 0.3s; }
+    .tag-cloud .tag:hover { background: rgba(0,217,255,0.2); }
+    
+    /* Footer */
+    .footer { margin-top: 80px; padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #8B949E; font-size: 14px; }
+    
+    @media (max-width: 1024px) { .blog-grid { grid-template-columns: 1fr; } .sidebar { position: static; } }
+  </style>
+  <link rel="stylesheet" href="styles/theme-toggle.css">
+</head>
+<body>
+        <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <!-- Logo & Home -->
+      <div class="navbar-brand">
+        <a href="index.html" class="navbar-logo">
+          <img src="assets/brandvakt-logo-final.png" alt="Brandvakt Academy">
+        </a>
+        <a href="login.html" class="brand-login-btn-main">Entrar</a>
+      </div>
+
+      <!-- Navigation com botões integrados -->
+      <div class="navbar-nav">
+        <!-- Seção Certificações Treccert + Botão -->
+        <div class="nav-section-wrapper">
+          <div class="nav-section nav-section-certificacoes">
+            <a href="catalogo-treccert.html" class="nav-link">Catálogo Treccert</a>
+            <a href="sobre-treccert.html" class="nav-link">Sobre Parceria</a>
+            <a href="https://treccert.com/verify-credentials" target="_blank" class="nav-link">Verificar Certificado</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="catalogo-treccert.html" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+          </div>
+        </div>
+
+        <div class="nav-section-divider"></div>
+
+        <!-- Seção Academy + Botão -->
+        <div class="nav-section-wrapper" style="margin-right: 200px !important;">
+          <div class="nav-section nav-section-academy">
+            <a href="academy-assinatura.html" class="nav-link">Assinatura R$29,99</a>
+            <a href="criadores.html" class="nav-link">Criadores</a>
+            <a href="catalogo-academy.html" class="nav-link">Conteúdo</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="academy-assinatura.html" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+          </div>
+        </div>
+
+      <!-- Mobile Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title treccert">Certificações Treccert</h3>
+        <div class="mobile-nav-links">
+          <a href="catalogo-treccert.html" class="mobile-nav-link">Catálogo Completo</a>
+          <a href="sobre-treccert.html" class="mobile-nav-link">Sobre Parceria</a>
+          <a href="https://treccert.com/verify-credentials" target="_blank" class="mobile-nav-link">Verificar Certificado</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-section">
+        <h3 class="mobile-nav-section-title academy">Brandvakt Academy</h3>
+        <div class="mobile-nav-links">
+          <a href="academy-assinatura.html" class="mobile-nav-link">Assinatura R$29,99</a>
+          <a href="criadores.html" class="mobile-nav-link">Nossos Criadores</a>
+          <a href="catalogo-academy.html" class="mobile-nav-link">Todo Conteúdo</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav-cta">
+        <a href="catalogo-treccert.html" class="btn btn-primary-treccert">VER CERTIFICAÇÕES</a>
+        <a href="academy-assinatura.html" class="btn btn-primary-academy">Assinar por R$29,99</a>
+      </div>
+      </div>
+      
+      </nav>
+
+
+<div class="container main-content">
+    <div class="page-header">
+      <h1 class="page-title">Blog Brandvakt Academy</h1>
+      <p style="color: #8B949E; font-size: 18px;">Últimas novidades e insights sobre Cybersegurança, Compliance e Certificações</p>
+    </div>
+
+    <div class="blog-grid">
+      <!-- Posts -->
+      <div class="blog-posts">
+        <!-- Post 1 -->
+        <article class="blog-post">
+          <div class="post-image" style="background: linear-gradient(135deg, rgba(10,36,99,0.9), rgba(0,217,255,0.9)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80') center/cover;"></div>
+          <div class="post-content">
+            <div class="post-meta">
+              <span>📅 17 Dez 2025</span>
+              <span>👤 Allan Monteiro</span>
+              <span>💬 0 Comentários</span>
+            </div>
+            <h2 class="post-title">Como a Certificação ANAB ISO 27001 Pode Transformar Sua Carreira em Cybersegurança</h2>
+            <p class="post-excerpt">
+              A certificação ANAB-accredited é reconhecida globalmente e diferencia profissionais no mercado. Descubra por que empresas Fortune 500 exigem essa credencial e como ela pode aumentar seu salário em até 40%.
+            </p>
+            <div class="post-tags">
+              <span class="tag">ISO 27001</span>
+              <span class="tag">Certificação ANAB</span>
+              <span class="tag">Carreira</span>
+            </div>
+            <a href="#" class="read-more">Ler mais →</a>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="blog-post">
+          <div class="post-image" style="background: linear-gradient(135deg, rgba(88,28,135,0.9), rgba(124,58,237,0.9)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80') center/cover;"></div>
+          <div class="post-content">
+            <div class="post-meta">
+              <span>📅 15 Dez 2025</span>
+              <span>👤 Josean Santos</span>
+              <span>💬 2 Comentários</span>
+            </div>
+            <h2 class="post-title">LGPD vs GDPR: Entendendo as Diferenças e Semelhanças para Compliance Global</h2>
+            <p class="post-excerpt">
+              Comparativo detalhado entre as duas principais legislações de proteção de dados do mundo. Aprenda como garantir conformidade em operações internacionais e evitar multas milionárias.
+            </p>
+            <div class="post-tags">
+              <span class="tag">LGPD</span>
+              <span class="tag">GDPR</span>
+              <span class="tag">Compliance</span>
+              <span class="tag">Proteção de Dados</span>
+            </div>
+            <a href="#" class="read-more">Ler mais →</a>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="blog-post">
+          <div class="post-image" style="background: linear-gradient(135deg, rgba(127,29,29,0.9), rgba(220,38,38,0.9)), url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80') center/cover;"></div>
+          <div class="post-content">
+            <div class="post-meta">
+              <span>📅 10 Dez 2025</span>
+              <span>👤 Luiz Coutinho</span>
+              <span>💬 5 Comentários</span>
+            </div>
+            <h2 class="post-title">Ransomware como Serviço (RaaS): A Nova Ameaça que Todo CISO Precisa Conhecer</h2>
+            <p class="post-excerpt">
+              O ransomware evoluiu de ataques isolados para um modelo de negócio estruturado. Entenda como criminosos estão profissionalizando ataques e como sua empresa pode se proteger efetivamente.
+            </p>
+            <div class="post-tags">
+              <span class="tag">Ransomware</span>
+              <span class="tag">Ameaças</span>
+              <span class="tag">CISO</span>
+              <span class="tag">Segurança Corporativa</span>
+            </div>
+            <a href="#" class="read-more">Ler mais →</a>
+          </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="blog-post">
+          <div class="post-image" style="background: linear-gradient(135deg, rgba(154,52,18,0.9), rgba(234,88,12,0.9)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80') center/cover;"></div>
+          <div class="post-content">
+            <div class="post-meta">
+              <span>📅 5 Dez 2025</span>
+              <span>👤 Allan Monteiro</span>
+              <span>💬 1 Comentário</span>
+            </div>
+            <h2 class="post-title">Zero Trust Architecture: Por Que "Nunca Confiar, Sempre Verificar" é o Futuro da Segurança</h2>
+            <p class="post-excerpt">
+              A arquitetura Zero Trust está revolucionando a forma como empresas protegem seus ativos digitais. Descubra os 5 pilares fundamentais e como implementar em sua organização.
+            </p>
+            <div class="post-tags">
+              <span class="tag">Zero Trust</span>
+              <span class="tag">Arquitetura</span>
+              <span class="tag">Segurança</span>
+            </div>
+            <a href="#" class="read-more">Ler mais →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Search -->
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">🔍 Pesquisar</h3>
+          <input type="text" class="search-input" placeholder="Buscar artigos...">
+        </div>
+
+        <!-- Categories -->
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">📁 Categorias</h3>
+          <ul class="category-list">
+            <li><a href="#">Cybersegurança <span>(24)</span></a></li>
+            <li><a href="#">Compliance <span>(18)</span></a></li>
+            <li><a href="#">Certificações <span>(15)</span></a></li>
+            <li><a href="#">LGPD/GDPR <span>(12)</span></a></li>
+            <li><a href="#">Gestão de Riscos <span>(10)</span></a></li>
+            <li><a href="#">Carreira <span>(8)</span></a></li>
+            <li><a href="#">Tecnologia <span>(7)</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Popular Tags -->
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">🏷️ Tags Populares</h3>
+          <div class="tag-cloud">
+            <span class="tag">ISO 27001</span>
+            <span class="tag">ANAB</span>
+            <span class="tag">LGPD</span>
+            <span class="tag">GDPR</span>
+            <span class="tag">Pentest</span>
+            <span class="tag">CISO</span>
+            <span class="tag">Ransomware</span>
+            <span class="tag">Zero Trust</span>
+            <span class="tag">Compliance</span>
+            <span class="tag">Carreira</span>
+            <span class="tag">Certificação</span>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="sidebar-section" style="background: rgba(0,217,255,0.05); border-color: rgba(0,217,255,0.2);">
+          <h3 class="sidebar-title">📧 Newsletter</h3>
+          <p style="color: #8B949E; font-size: 14px; margin-bottom: 16px;">Receba artigos exclusivos sobre cybersegurança direto no seu email!</p>
+          <input type="email" class="search-input" placeholder="seu@email.com" style="margin-bottom: 12px;">
+          <button style="width: 100%; padding: 12px; background: linear-gradient(135deg, var(--brand-blue), var(--cyber-cyan)); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;">Inscrever-se</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="container">
+      <p>&copy; 2025 Brandvakt Academy - Parceiro Autorizado Treccert | Acreditação ANAB ISO/IEC 17024</p>
+    </div>
+  </div>
+
+<!-- FOOTER -->
+<footer style="margin-top: 120px; padding: 60px 0 40px; border-top: 1px solid rgba(255,255,255,0.05); background: rgba(21,25,33,0.5);">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px;">
+      <div>
+        <img src="assets/brandvakt-logo-final.png"  alt="Brandvakt" style="margin-bottom: 20px;">
+        <p style="color: #8B949E; font-size: 14px; line-height: 1.7; margin-bottom: 24px;">Plataforma de certificações internacionais em Cybersecurity, Compliance e Gestão de TI. Parceiro Oficial <img src="assets/TRECCERT-Negative.svg" alt="Treccert" style="height: 1em; display: inline-block; vertical-align: middle; margin: 0 4px;"> no Brasil.</p>
+        <div style="padding: 16px; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px;">
+          <img src="logo_ANAB.png" alt="ANAB" style="height: 50px; margin-bottom: 8px;">
+          <p style="font-size: 11px; color: #FFD700; line-height: 1.4;">Brandvakt Academy é parceira autorizada da Treccert, a única certificadora ANAB-accredited para ISO 27001 no mundo.</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Plataforma</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="catalogo.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Catálogo de Cursos</a></li>
+          <li style="margin-bottom: 12px;"><a href="index.html#instrutores" style="color: #8B949E; text-decoration: none; font-size: 14px;">Instrutores</a></li>
+          <li style="margin-bottom: 12px;"><a href="certificados.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Certificados</a></li>
+          <li style="margin-bottom: 12px;"><a href="verificar-certificado.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Verificar Certificado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Empresa</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="sobre.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Sobre Nós</a></li>
+          <li style="margin-bottom: 12px;"><a href="parceria-treccert.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Parceria Treccert</a></li>
+          <li style="margin-bottom: 12px;"><a href="https://treccert.com/verify-credentials" target="_blank" style="color: #8B949E; text-decoration: none; font-size: 14px;">Acreditação ANAB</a></li>
+          <li style="margin-bottom: 12px;"><a href="blog.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 20px; font-size: 14px; font-weight: 700; color: white;">Suporte</h4>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 12px;"><a href="ajuda.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Central de Ajuda</a></li>
+          <li style="margin-bottom: 12px;"><a href="contato.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Contato</a></li>
+          <li style="margin-bottom: 12px;"><a href="verificar-certificado.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Verificar Autenticidade</a></li>
+          <li style="margin-bottom: 12px;"><a href="privacidade.html" style="color: #8B949E; text-decoration: none; font-size: 14px;">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #8B949E; font-size: 13px;">
+      <p>&copy; 2025 Brandvakt Academy. Todos os direitos reservados. | Parceiro Autorizado Treccert | Acreditação ANAB ISO/IEC 17024</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<script src="chatbot.js"></script>
+
+
+  <script src="scripts/theme-toggle.js"></script>
+</body>
+
+      
+
+<!-- CHATBOT -->
+<script src="chatbot.js"></script>
+
+
+  <script src="scripts/theme-toggle.js"></script>
+</body>
+    <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        
+        <div class="footer-brand">
+          <img src="assets/brandvakt-logo-final.png"  class="footer-logo-brandvakt" alt="Brandvakt Academy">
+          <p class="footer-description">Plataforma de capacitação e expansão do conhecimento.</p>
+          
+          
+        </div>
+        <div class="footer-column">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="catalogo-academy.html">Catálogo de Cursos</a></li>
+            <li><a href="criadores.html">Instrutores</a></li>
+            <li><a href="catalogo-treccert.html">Certificados</a></li>
+            <li><a href="https://treccert.com/verify-credentials" target="_blank">Verificar Certificado</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="sobre-nos.html">Sobre Nós</a></li>
+            <li><a href="sobre-treccert.html">Sobre Parceria</a></li>
+            <li><a href="sobre-treccert.html#anab">Acreditação ANAB</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="central-ajuda.html">Central de Ajuda</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+            <li><a href="indique-conteudos.html">Indique Conteúdos</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin-bottom: 12px; color: #8B949E; text-align: center; font-size: 14px;">Parceiro Oficial <img src="assets/TRECCERT-Negative.svg" alt="Treccert" style="height: 1em; display: inline-block; vertical-align: middle; margin: 0 4px;"> no Brasil.</p>
+        <p>&copy; 2025 Brandvakt Academy. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+<!-- CHATBOT -->
+<script src="chatbot.js"></script>
+
+
+  <script src="scripts/theme-toggle.js"></script>
+</body>
+</html>

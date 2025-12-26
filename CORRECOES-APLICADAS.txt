@@ -1,0 +1,29 @@
+✅ CORREÇÕES APLICADAS
+
+1. ✅ TOGGLE NO CANTO INFERIOR DIREITO
+   - Position: bottom 20px
+   - Opacity: 0.7 (discreto)
+   - Scale: 0.85 (menor)
+   - Removido toggle antigo duplicado
+
+2. ✅ FOOTER CORRIGIDO (11 páginas)
+   - Removido "Treccert" + quadrado branco
+   - Mantido apenas logos: TRECCERT + ANAB
+   - "Parceiro Oficial [LOGO TRECCERT] no Brasil"
+
+3. ✅ BADGES CORRIGIDOS
+   - Tamanho adequado
+   - Posicionamento correto
+   - Font-size: 0.75rem
+   - Padding: 0.5rem 1rem
+
+4. ✅ QUADROS "QUAL É A DIFERENÇA?"
+   - Padding aumentado: 3rem
+
+5. ✅ RESPONSIVIDADE GLOBAL
+   - Mobile, Tablet, Desktop, Large
+
+6. ✅ TEMA CLARO
+   - Todos textos visíveis
+
+Data: 23/12/2025

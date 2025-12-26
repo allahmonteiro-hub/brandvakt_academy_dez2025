@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TESTE - Botões Brandvakt Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0D1117;
+      color: white;
+      padding: 4rem 2rem;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #00D9FF;
+    }
+    .alert {
+      background: #1A1F26;
+      border-left: 4px solid #FFD700;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 8px;
+    }
+    .buttons-row {
+      display: flex;
+      gap: 1.5rem;
+      margin: 3rem 0;
+      align-items: center;
+      padding: 2rem;
+      background: #161B22;
+      border-radius: 12px;
+      border: 1px solid #30363D;
+    }
+    .label {
+      color: #8B949E;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    /* BOTÕES - EXATAMENTE COMO NA IMAGEM */
+    .btn-nav {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+    
+    /* BOTÃO TRECCERT - Fundo dourado, texto preto */
+    .btn-nav-treccert {
+      background: #FFD700;
+      color: #000000;
+      border: 2px solid #FFD700;
+    }
+    
+    .btn-nav-treccert:hover {
+      background: #FFC700;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+    }
+    
+    /* BOTÃO ACADEMY - Apenas borda cyan, sem fundo */
+    .btn-nav-academy {
+      background: transparent;
+      color: #00D9FF;
+      border: 2px solid #00D9FF;
+    }
+    
+    .btn-nav-academy:hover {
+      background: rgba(0, 217, 255, 0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 217, 255, 0.3);
+    }
+    
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .comparison-box {
+      background: #161B22;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 2px solid #30363D;
+    }
+    .comparison-box h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+    .comparison-box ul {
+      list-style: none;
+      color: #8B949E;
+    }
+    .comparison-box li {
+      margin: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .comparison-box li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #00D9FF;
+      font-weight: bold;
+    }
+    .check { color: #3FB950; font-weight: bold; }
+    code {
+      background: #0D1117;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #FFD700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✅ TESTE - Botões do Navbar</h1>
+    
+    <div class="alert">
+      <strong>🎯 Objetivo:</strong> Replicar exatamente os botões da imagem que você enviou:<br>
+      • Botão esquerdo (Treccert) = Fundo dourado + texto preto<br>
+      • Botão direito (Academy) = Apenas borda cyan + texto cyan (sem fundo)
+    </div>
+
+    <div class="buttons-row">
+      <div style="flex: 1;">
+        <div class="label">Botão Treccert (fundo dourado):</div>
+        <a href="#" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+      </div>
+      
+      <div style="flex: 1;">
+        <div class="label">Botão Academy (apenas borda):</div>
+        <a href="#" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+      </div>
+    </div>
+
+    <div class="comparison">
+      <div class="comparison-box">
+        <h3 style="color: #FFD700;">🟡 Botão Treccert</h3>
+        <ul>
+          <li>Fundo: <code>#FFD700</code> (dourado)</li>
+          <li>Texto: <code>#000000</code> (preto)</li>
+          <li>Borda: <code>2px solid #FFD700</code></li>
+          <li>Uppercase: <code>text-transform: uppercase</code></li>
+          <li>Hover: Fundo mais claro + sombra dourada</li>
+        </ul>
+      </div>
+
+      <div class="comparison-box">
+        <h3 style="color: #00D9FF;">🔵 Botão Academy</h3>
+        <ul>
+          <li>Fundo: <code>transparent</code></li>
+          <li>Texto: <code>#00D9FF</code> (cyan)</li>
+          <li>Borda: <code>2px solid #00D9FF</code></li>
+          <li>Uppercase: <code>text-transform: uppercase</code></li>
+          <li>Hover: Fundo cyan suave (10% opacidade)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert" style="border-left-color: #00D9FF;">
+      <strong>📋 Instruções:</strong><br>
+      1. Se os botões acima estão corretos, então está funcionando! <span class="check">✓</span><br>
+      2. Abra o arquivo <code>index.html</code> no navegador<br>
+      3. Se os botões não aparecerem corretos, force atualização: <strong>Ctrl + Shift + R</strong> (Windows) ou <strong>Cmd + Shift + R</strong> (Mac)<br>
+      4. Isso limpa o cache e carrega os estilos atualizados
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #161B22; border-radius: 12px;">
+      <h2 style="color: white; margin-bottom: 1rem;">👇 Testando ao Vivo</h2>
+      <p style="color: #8B949E; margin-bottom: 2rem;">Clique nos botões abaixo para testar os efeitos de hover:</p>
+      <div style="display: flex; gap: 1.5rem; justify-content: center;">
+        <a href="index.html" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+        <a href="index.html" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 1.5rem; background: #0D1117; border-radius: 8px; border: 1px solid #30363D; text-align: center;">
+      <p style="color: #8B949E; font-size: 0.875rem;">
+        Se os botões neste arquivo de teste estão corretos mas não aparecem corretos no site,<br>
+        o problema é <strong>cache do navegador</strong>. Force atualização com Ctrl+Shift+R
+      </p>
+    </div>
+  </div>
+</body>
+</html>

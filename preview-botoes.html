@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Botões - Brandvakt Academy</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { padding: 4rem; background: #0D1117; }
+    .preview-container { max-width: 1200px; margin: 0 auto; }
+    .preview-section { background: #161B22; border: 1px solid #30363D; border-radius: 12px; padding: 3rem; margin-bottom: 2rem; }
+    h1, h2 { color: white; margin-bottom: 2rem; }
+    .button-row { display: flex; gap: 1rem; margin-bottom: 2rem; align-items: center; }
+    .label { color: #8B949E; font-size: 0.875rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1>✅ Preview dos Botões Atualizados</h1>
+    
+    <div class="preview-section">
+      <h2>Botões do Navbar</h2>
+      <div class="label">Botão Treccert (Fundo dourado, texto preto):</div>
+      <div class="button-row">
+        <a href="#" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+      </div>
+      
+      <div class="label">Botão Academy (Apenas borda cyan, sem preenchimento):</div>
+      <div class="button-row">
+        <a href="#" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <h2>Comparação com Imagem Original</h2>
+      <div style="color: #C9D1D9; line-height: 1.8;">
+        <p>✅ Botão Treccert:</p>
+        <ul style="color: #8B949E; margin-left: 2rem;">
+          <li>Fundo dourado (#FFD700)</li>
+          <li>Texto preto (#000000)</li>
+          <li>Texto em maiúsculas</li>
+          <li>Hover com sombra dourada</li>
+        </ul>
+        
+        <p style="margin-top: 1.5rem;">✅ Botão Academy:</p>
+        <ul style="color: #8B949E; margin-left: 2rem;">
+          <li>Fundo transparente</li>
+          <li>Borda cyan (#00D9FF)</li>
+          <li>Texto cyan</li>
+          <li>Texto em maiúsculas</li>
+          <li>Hover com fundo cyan suave</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <h2>Estados de Hover</h2>
+      <div style="color: #8B949E;">
+        Passe o mouse sobre os botões acima para ver os efeitos de hover!
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem;">
+      <a href="index.html" style="color: var(--academy-cyan); text-decoration: none; font-weight: 600;">
+        ← Voltar para Homepage
+      </a>
+    </div>
+  </div>
+</body>
+</html>

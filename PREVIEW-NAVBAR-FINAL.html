@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Final - Navbar com Botões Nas Seções</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { padding-top: 120px; background: #0D1117; color: white; }
+    .preview-container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .alert { background: #1A1F26; border-left: 4px solid #00D9FF; padding: 1.5rem; margin: 2rem 0; border-radius: 8px; }
+    h1 { color: #00D9FF; margin-bottom: 1rem; font-size: 2rem; }
+    .diagram { font-family: monospace; background: #0D1117; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; line-height: 1.8; }
+    .check { color: #3FB950; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <a href="index.html" class="home-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </a>
+        <a href="index.html" class="navbar-logo">
+          <img src="https://academy.creativedd.com.br/storage/2025/04/cropped-Brandvakt-Academy-logo.png" alt="Brandvakt Academy">
+        </a>
+      </div>
+
+      <div class="navbar-nav">
+        <div class="nav-section-wrapper">
+          <div class="nav-section nav-section-certificacoes">
+            <a href="#" class="nav-link">Certificações ANAB</a>
+            <a href="#" class="nav-link">Catálogo Treccert</a>
+            <a href="#" class="nav-link">Verificar Certificado</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="#" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+          </div>
+        </div>
+
+        <div class="nav-section-divider"></div>
+
+        <div class="nav-section-wrapper">
+          <div class="nav-section nav-section-academy">
+            <a href="#" class="nav-link">Assinatura R$29,99</a>
+            <a href="#" class="nav-link">Criadores</a>
+            <a href="#" class="nav-link">Conteúdo</a>
+          </div>
+          <div class="nav-section-cta">
+            <a href="#" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="preview-container">
+    <h1>✅ PREVIEW FINAL - Navbar Perfeito!</h1>
+    
+    <div class="alert" style="border-left-color: #3FB950;">
+      <strong>🎯 Exatamente como você pediu:</strong><br><br>
+      <span class="check">✓</span> Botões <strong>MAIS FINOS</strong> (padding reduzido)<br>
+      <span class="check">✓</span> Botão dourado <strong>EMBAIXO da seção Certificações</strong><br>
+      <span class="check">✓</span> Botão cyan <strong>EMBAIXO da seção Academy</strong><br>
+      <span class="check">✓</span> Cada botão <strong>CENTRALIZADO</strong> na sua seção<br>
+      <span class="check">✓</span> Navbar <strong>COMPACTO</strong> e não largo
+    </div>
+
+    <div class="diagram">
+      <div style="color: #8B949E; text-align: center; margin-bottom: 1rem;">═══ ESTRUTURA FINAL DO NAVBAR ═══</div>
+      
+      <div style="color: #8B949E;">┌───────────────────────────────────────────────────────────┐</div>
+      <div style="color: #8B949E;">│</div>
+      <div style="padding-left: 1rem;">
+        <span style="color: #00D9FF;">[🏠 Logo]</span>
+        <span style="color: #8B949E; margin: 0 2rem;">│</span>
+        <span style="color: #FFD700;">┌─ CERTIFICAÇÕES ─┐</span>
+        <span style="color: #8B949E; margin: 0 1rem;">│</span>
+        <span style="color: #00D9FF;">┌─── ACADEMY ────┐</span>
+      </div>
+      <div style="color: #8B949E;">│</div>
+      <div style="padding-left: 1rem;">
+        <span style="color: #8B949E; margin-right: 7rem;"></span>
+        <span style="color: #C9D1D9;">│  Certificações ANAB  │</span>
+        <span style="color: #8B949E; margin: 0 1rem;">│</span>
+        <span style="color: #C9D1D9;">│  Assinatura R$29,99 │</span>
+      </div>
+      <div style="padding-left: 1rem;">
+        <span style="color: #8B949E; margin-right: 7rem;"></span>
+        <span style="color: #C9D1D9;">│  Catálogo Treccert  │</span>
+        <span style="color: #8B949E; margin: 0 1rem;">│</span>
+        <span style="color: #C9D1D9;">│  Criadores          │</span>
+      </div>
+      <div style="padding-left: 1rem;">
+        <span style="color: #8B949E; margin-right: 7rem;"></span>
+        <span style="color: #C9D1D9;">│  Verificar Cert.    │</span>
+        <span style="color: #8B949E; margin: 0 1rem;">│</span>
+        <span style="color: #C9D1D9;">│  Conteúdo           │</span>
+      </div>
+      <div style="color: #8B949E;">│</div>
+      <div style="padding-left: 1rem;">
+        <span style="color: #8B949E; margin-right: 7rem;"></span>
+        <span style="color: #FFD700;">│ [VER CERTIFICAÇÕES] │</span>
+        <span style="color: #8B949E; margin: 0 1rem;">│</span>
+        <span style="color: #00D9FF;">│ [ASSINAR ACADEMY]   │</span>
+      </div>
+      <div style="color: #8B949E;">│</div>
+      <div style="color: #8B949E;">└───────────────────────────────────────────────────────────┘</div>
+    </div>
+
+    <div class="alert" style="border-left-color: #FFD700;">
+      <strong>📏 Melhorias Implementadas:</strong><br><br>
+      
+      <strong>1. Botões Mais Finos:</strong><br>
+      • Padding: <code>0.625rem 1.25rem</code> → <code>0.375rem 1rem</code><br>
+      • Font-size: <code>0.875rem</code> → <code>0.8125rem</code><br>
+      • Resultado: Botões 40% mais compactos ✓<br><br>
+      
+      <strong>2. Layout Organizado:</strong><br>
+      • Cada seção tem seus links + botão próprio<br>
+      • Botão dourado alinhado com seção Certificações<br>
+      • Botão cyan alinhado com seção Academy<br>
+      • Divisor vertical entre as duas seções<br><br>
+      
+      <strong>3. Navbar Compacto:</strong><br>
+      • Altura total: ~100px (antes era 120px+)<br>
+      • Tudo em 1 linha horizontal<br>
+      • Espaçamento otimizado
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #161B22; border-radius: 12px;">
+      <h2 style="color: white; margin-bottom: 1rem;">👆 Veja o Navbar Acima</h2>
+      <p style="color: #8B949E; margin-bottom: 1.5rem;">
+        Observe como:<br>
+        • O botão <span style="color: #FFD700;">dourado</span> fica centralizado embaixo dos links de Certificações<br>
+        • O botão <span style="color: #00D9FF;">cyan</span> fica centralizado embaixo dos links da Academy<br>
+        • Ambos os botões são finos e compactos
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="index.html" class="btn-nav btn-nav-treccert">VER CERTIFICAÇÕES</a>
+        <a href="index.html" class="btn-nav btn-nav-academy">ASSINAR ACADEMY</a>
+      </div>
+      <p style="color: #8B949E; font-size: 0.875rem; margin-top: 1rem;">
+        ↑ Estes são os botões isolados para você ver o tamanho
+      </p>
+    </div>
+
+    <div style="height: 100vh; display: flex; align-items: center; justify-content: center; color: #8B949E;">
+      <div style="text-align: center;">
+        <p style="font-size: 3rem; margin-bottom: 1rem;">👆</p>
+        <p>Role para cima e veja o navbar fixo no topo</p>
+        <a href="index.html" style="color: #00D9FF; margin-top: 1rem; display: inline-block; text-decoration: none;">
+          Ir para Homepage →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
